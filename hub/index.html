@@ -61,6 +61,31 @@
     #where { display: none; }
     #stations { bottom: 72px; }
   }
+  /* Timers, run by this page because asking the Hub for one ends the cast (8 Dec 2026). A step's
+     timer chip, drawn on the slide, gets a tap target laid over it; the bar shows each running one. */
+  #chiptap { position: fixed; z-index: 1; display: flex; align-items: center; justify-content: center; border: 0;
+    border-radius: 999px; padding: 0; background: transparent; color: #fff; font: inherit; font-weight: 700;
+    box-shadow: 0 0 0 4px var(--accent); white-space: nowrap; }
+  #chiptap.idle { animation: beckon 1.6s ease-in-out infinite; }
+  #chiptap.running { background: #1e1e1e; box-shadow: 0 0 0 3px var(--accent); }
+  #chiptap.confirm, #timers .confirm { background: #b3261e; box-shadow: 0 0 0 3px #fff; }
+  @keyframes beckon { 50% { box-shadow: 0 0 0 10px #f06a4e55; } }
+  #bar #timer { flex: none; color: var(--accent); font-weight: 700; }
+  #timers { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; overflow-x: auto; padding: 0 6px; }
+  #timers button { height: 52px; border-radius: 26px; padding: 0 16px; background: #2c2c2c; font-size: 22px;
+    font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #timers .done { background: var(--accent); }
+  #alarm { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 10px; padding: 24px; background: #b3261e; color: #fff; text-align: center;
+    animation: flash 1s steps(2, jump-none) infinite; }
+  #alarm h2 { margin: 0; font-size: 64px; }
+  #alarm p { margin: 0; font-size: 28px; }
+  @keyframes flash { 50% { background: #5c0f0a; } }
+  @media (prefers-reduced-motion: reduce) { #chiptap.idle, #alarm { animation: none; } }
+  @media (max-width: 600px) {
+    #timers button { height: 44px; font-size: 16px; padding: 0 10px; }
+    #alarm h2 { font-size: 40px; }
+  }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -72,6 +97,8 @@
     <button id="list" aria-label="Choose a day">Days</button>
     <button id="radio" data-state="off">♪ Radio</button>
     <span id="playing" hidden><span></span></span>
+    <button id="timer" hidden></button>
+    <span id="timers"></span>
     <span id="where"></span>
     <button id="next" aria-label="Next slide">Next &rsaquo;</button>
   </div>
@@ -88,9 +115,12 @@
     </div>
   </div>
 </div>
+<button id="chiptap" hidden></button>
+<div id="alarm" hidden><h2></h2><p class="what"></p><p>Tap anywhere to stop</p></div>
 <div id="days" hidden></div>
 <button id="send" hidden>Send to Hub</button>
 <audio id="stream" preload="none"></audio>
+<audio id="ring" loop></audio>
 <script>
 'use strict';
 // The kitchen screen for our Hub decks: each deck's slides as images, tapped through on the
@@ -152,6 +182,7 @@ function draw() {
     if (k >= 1 && k <= n) new Image().src = src(r.deck, k);
   }
   save();
+  showTimers();
 }
 
 function step(by) {
@@ -168,6 +199,7 @@ function step(by) {
 
 function showDays(note) {
   $('deck').hidden = true;
+  showTimers();
   const box = $('days');
   box.innerHTML = '<h1>What are we cooking?</h1>' + (note ? '<p class="note"></p>' : '');
   if (note) box.querySelector('.note').textContent = note;
@@ -590,7 +622,151 @@ if (/CrKey/.test(navigator.userAgent)) {
   document.head.appendChild(s);
 }
 
+// Timers. Asking the Hub for a timer takes it over and ends this cast, so the page keeps its own: a step
+// with a wait has a timer chip, top right on its slide, and decks.json gives each one's name and length
+// (hub-images.py reads them off the deck). Tapping the chip, or the bar's ⏱ button, starts it; the bar
+// shows each running timer, and tapping one twice stops it. When one's up, the screen flashes and rings
+// until someone taps it. They're kept in this browser's storage, so sending the page again keeps them.
+const TIMERS_KEY = 'hub-timers', RING_FOR = 5 * 60e3, CONFIRM_FOR = 3000;
+let timers = [], confirming = null, confirmTimer = 0, tickTimer = 0;
+function loadTimers() {
+  try { timers = (JSON.parse(localStorage.getItem(TIMERS_KEY) || '[]') || []).filter((t) => Date.now() - t.end < 3600e3); }
+  catch (e) { timers = []; }
+}
+function keepTimers() {
+  try { localStorage.setItem(TIMERS_KEY, JSON.stringify(timers)); } catch (e) { /* the timers still run */ }
+}
+function clock(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  return (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60);
+}
+function slideTimer() {   // the timer on the slide that's up, as decks.json gives it, or null
+  if (!current || $('deck').hidden) return null;
+  const r = current.list[current.index], t = decks[r.deck] && decks[r.deck].timers;
+  return t && t[current.slide] ? Object.assign({ deck: r.deck, slide: current.slide, dish: r.dish }, t[current.slide]) : null;
+}
+const running = (t) => t && timers.find((x) => x.deck === t.deck && x.slide === t.slide);
+function startTimer(t) {
+  timers = timers.filter((x) => !(x.deck === t.deck && x.slide === t.slide));
+  timers.push({ name: t.name, seconds: t.seconds, deck: t.deck, slide: t.slide, dish: t.dish,
+                end: Date.now() + t.seconds * 1000 });
+  keepTimers();
+  primeRing();
+  note('timer started: ' + t.name + ', ' + clock(t.seconds * 1000));
+  showTimers();
+}
+function stopTimer(t) {
+  timers = timers.filter((x) => x !== t);
+  keepTimers();
+  note('timer stopped: ' + t.name);
+  showTimers();
+}
+function askToStop(key, t) {   // the first tap asks, the second within a few seconds stops it
+  if (confirming === key) { confirming = null; stopTimer(t); return; }
+  confirming = key;
+  clearTimeout(confirmTimer);
+  confirmTimer = setTimeout(() => { confirming = null; showTimers(); }, CONFIRM_FOR);
+  showTimers();
+}
+function placeChip(t) {
+  const tap = $('chiptap'), img = $('slide').getBoundingClientRect();
+  if (!t || !img.width) { tap.hidden = true; return; }
+  // where hub-deck.py draws the chip: its right edge 0.5 in from the slide's, 0.3 in down, 0.42 in high,
+  // and 0.6 + 0.13 in a character wide, on a 10-inch slide; the tap target spreads a little past it
+  const inch = img.width / 10, w = 0.6 + 0.13 * [...(t.chip || '')].length;
+  tap.style.left = img.left + (9.5 - w - 0.08) * inch + 'px';
+  tap.style.top = img.top + 0.22 * inch + 'px';
+  tap.style.width = (w + 0.16) * inch + 'px';
+  tap.style.height = 0.58 * inch + 'px';
+  tap.style.fontSize = 0.3 * inch + 'px';
+  tap.hidden = false;
+}
+function showTimers() {
+  const now = Date.now();
+  if (timers.some((t) => now - t.end > 3600e3)) { timers = timers.filter((t) => now - t.end <= 3600e3); keepTimers(); }
+  const here = slideTimer(), mine = running(here), tap = $('chiptap'), start = $('timer');
+  placeChip(here);
+  tap.className = !here ? '' : confirming === 'chip' ? 'confirm' : mine ? 'running' : 'idle';
+  tap.textContent = !here ? '' : confirming === 'chip' ? 'Stop?' : mine ? clock(mine.end - now) : '';
+  tap.setAttribute('aria-label', !here ? '' : mine ? 'Stop the ' + here.name + ' timer' : 'Start the ' + here.name + ' timer');
+  start.hidden = !here || !!mine;
+  if (here) start.textContent = narrow.matches ? '⏱ ' + clock(here.seconds * 1000)
+                                               : '⏱ Start ' + here.name + ' (' + clock(here.seconds * 1000) + ')';
+  const box = $('timers');
+  box.replaceChildren(...timers.slice().sort((a, b) => a.end - b.end).map((t) => {
+    const b = document.createElement('button'), key = t.deck + '#' + t.slide, done = t.end <= now;
+    b.className = confirming === key ? 'confirm' : done ? 'done' : '';
+    b.textContent = confirming === key ? 'Stop ' + t.name + '?' : t.name + ' ' + (done ? 'done' : clock(t.end - now));
+    b.onclick = () => askToStop(key, t);
+    return b;
+  }));
+  ring(timers.filter((t) => t.end <= now && now - t.end < RING_FOR * 2));
+  clearInterval(tickTimer);
+  if (timers.length) tickTimer = setInterval(showTimers, 250);
+}
+
+// The ring: three short beeps and a pause, made here as a sound file, so it plays like the radio does.
+function beeps() {
+  const rate = 22050, secs = 1.5, n = rate * secs, data = new DataView(new ArrayBuffer(44 + n * 2));
+  const str = (o, s) => [...s].forEach((c, i) => data.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF'); data.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); data.setUint32(16, 16, true);
+  data.setUint16(20, 1, true); data.setUint16(22, 1, true); data.setUint32(24, rate, true);
+  data.setUint32(28, rate * 2, true); data.setUint16(32, 2, true); data.setUint16(34, 16, true);
+  str(36, 'data'); data.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {
+    const t = i / rate, at = t % 0.25, on = t < 0.75 && at < 0.15;
+    const fade = Math.min(1, at / 0.01, (0.15 - at) / 0.01);
+    data.setInt16(44 + i * 2, on ? Math.sin(2 * Math.PI * 988 * t) * 0.6 * fade * 32767 : 0, true);
+  }
+  return URL.createObjectURL(new Blob([data], { type: 'audio/wav' }));
+}
+const ringer = $('ring');
+let ringing = [], primed = false;
+function primeRing() {   // on the tap that starts a timer, so the ring may play later without one
+  if (!ringer.src) ringer.src = beeps();
+  if (primed) return;
+  primed = true;
+  ringer.muted = true;
+  ringer.play().then(() => { ringer.pause(); ringer.currentTime = 0; ringer.muted = false; },
+                     () => { ringer.muted = false; });
+}
+function ring(due) {
+  const box = $('alarm'), was = ringing.length;
+  ringing = due;
+  box.hidden = !due.length;
+  if (!due.length) {
+    if (was) { ringer.pause(); stream.volume = 1; }
+    return;
+  }
+  box.querySelector('h2').textContent = 'Time’s up: ' + due.map((t) => t.name).join(', ');
+  box.querySelector('.what').textContent = [...new Set(due.map((t) => t.dish).filter(Boolean))].join(', ');
+  const fresh = due.some((t) => Date.now() - t.end < RING_FOR);
+  if (fresh && ringer.paused) {
+    if (!ringer.src) ringer.src = beeps();
+    stream.volume = 0.15;   // the radio dips while it rings
+    ringer.play().catch((e) => note('the ring couldn’t play: ' + e.name));
+    note('ringing: ' + due.map((t) => t.name).join(', '));
+  } else if (!fresh && !ringer.paused) ringer.pause();
+}
+$('alarm').onclick = () => {
+  timers = timers.filter((t) => !ringing.includes(t));
+  keepTimers();
+  showTimers();
+};
+$('chiptap').onclick = (e) => {
+  e.stopPropagation();
+  const t = slideTimer(), mine = running(t);
+  if (!t) return;
+  if (mine) askToStop('chip', mine);
+  else startTimer(t);
+};
+$('timer').onclick = () => { const t = slideTimer(); if (t && !running(t)) startTimer(t); };
+$('slide').addEventListener('load', () => showTimers());
+addEventListener('resize', () => showTimers());
+loadTimers();
+
 start();
+showTimers();
 </script>
 </body>
 </html>
