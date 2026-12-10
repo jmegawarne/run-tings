@@ -16,8 +16,7 @@
   #bar button, #stations button { border: 0; background: none; color: var(--ink); font: inherit; font-size: 24px;
     padding: 0 26px; }
   #bar button:disabled { color: #555; }
-  #bar #next { margin-left: auto; color: var(--accent); font-weight: 700; }
-  #where { align-self: center; color: var(--dim); font-size: 20px; padding: 0 12px; white-space: nowrap;
+  #where { margin-left: auto; align-self: center; color: var(--dim); font-size: 20px; padding: 0 12px; white-space: nowrap;
     overflow: hidden; text-overflow: ellipsis; }
   #radio { flex: none; }
   #radio[data-state="connecting"], #radio[data-state="unavailable"] { color: var(--dim); }
@@ -62,19 +61,41 @@
     #stations { bottom: 72px; }
   }
   /* Timers, run by this page because asking the Hub for one ends the cast (8 Dec 2026). A step's
-     timer chip, drawn on the slide, gets a tap target laid over it; the bar shows each running one. */
+     timer chip, drawn on the slide, gets a tap target laid over it, which opens the timers menu;
+     so does the bar's ⏱ button, which shows the soonest one (10 Dec 2026, in place of a row of them). */
   #chiptap { position: fixed; z-index: 1; display: flex; align-items: center; justify-content: center; border: 0;
     border-radius: 999px; padding: 0; background: transparent; color: #fff; font: inherit; font-weight: 700;
-    box-shadow: 0 0 0 4px var(--accent); white-space: nowrap; }
+    box-shadow: 0 0 0 4px var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
   #chiptap.idle { animation: beckon 1.6s ease-in-out infinite; }
-  #chiptap.running { background: #1e1e1e; box-shadow: 0 0 0 3px var(--accent); }
-  #chiptap.confirm, #timers .confirm { background: #b3261e; box-shadow: 0 0 0 3px #fff; }
+  #chiptap.running, #chiptap.paused { background: #1e1e1e; box-shadow: 0 0 0 3px var(--accent); }
+  #chiptap.paused { color: var(--dim); box-shadow: 0 0 0 3px var(--dim); }
   @keyframes beckon { 50% { box-shadow: 0 0 0 10px #f06a4e55; } }
-  #bar #timer { flex: none; color: var(--accent); font-weight: 700; }
-  #timers { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; overflow-x: auto; padding: 0 6px; }
-  #timers button { height: 52px; border-radius: 26px; padding: 0 16px; background: #2c2c2c; font-size: 22px;
-    font-variant-numeric: tabular-nums; white-space: nowrap; }
-  #timers .done { background: var(--accent); }
+  #bar #tbtn { flex: none; font-variant-numeric: tabular-nums; }
+  #bar #tbtn.on { color: var(--accent); font-weight: 700; }
+  #bar #tbtn.done { background: var(--accent); color: #fff; font-weight: 700; }
+  #tmenu { position: fixed; inset: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: center;
+    padding: 12px 12px 92px; background: #0008; }
+  #tsheet { width: min(860px, 100%); max-height: 100%; overflow-y: auto; border-radius: 14px; padding: 6px 22px 14px;
+    background: #2c2c2c; box-shadow: 0 6px 30px #000; }
+  #tsheet .head { display: flex; align-items: center; justify-content: space-between; }
+  #tsheet h2 { margin: 10px 0; font-size: 28px; }
+  #tsheet button { border: 0; border-radius: 12px; background: #444; color: var(--ink); font: inherit;
+    font-size: 24px; min-height: 64px; padding: 0 20px; white-space: nowrap; }
+  #tsheet .row { padding: 14px 0; border-top: 1px solid #444; }
+  #tsheet .what { font-size: 22px; margin-bottom: 10px; }
+  #tsheet .what small { color: var(--dim); font-size: 18px; margin-left: 8px; }
+  #tsheet .ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  #tsheet .clock { min-width: 140px; text-align: center; font-size: 44px; font-weight: 700;
+    font-variant-numeric: tabular-nums; }
+  #tsheet .paused .clock { color: var(--dim); }
+  #tsheet .done .clock { color: var(--accent); }
+  #tsheet .go { margin-left: auto; background: var(--accent); color: #fff; font-weight: 700; min-width: 150px; }
+  #tsheet .stop { min-width: 110px; }
+  #tsheet .confirm { background: #b3261e; box-shadow: 0 0 0 3px #fff; }
+  #tsheet button:disabled { color: #777; background: #383838; }
+  #tsheet .empty { color: var(--dim); font-size: 22px; margin: 6px 0 12px; }
+  #alarm .more { border: 0; border-radius: 16px; margin-top: 18px; padding: 18px 40px; background: #fff;
+    color: #b3261e; font: inherit; font-size: 32px; font-weight: 700; }
   #alarm { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
     justify-content: center; gap: 10px; padding: 24px; background: #b3261e; color: #fff; text-align: center;
     animation: flash 1s steps(2, jump-none) infinite; }
@@ -83,7 +104,11 @@
   @keyframes flash { 50% { background: #5c0f0a; } }
   @media (prefers-reduced-motion: reduce) { #chiptap.idle, #alarm { animation: none; } }
   @media (max-width: 600px) {
-    #timers button { height: 44px; font-size: 16px; padding: 0 10px; }
+    #tmenu { padding: 8px 8px 72px; }
+    #tsheet { padding: 4px 14px 10px; }
+    #tsheet button { font-size: 18px; min-height: 52px; padding: 0 14px; }
+    #tsheet .clock { min-width: 96px; font-size: 32px; }
+    #tsheet .go { min-width: 0; }
     #alarm h2 { font-size: 40px; }
   }
   [hidden] { display: none !important; }
@@ -93,14 +118,11 @@
 <div id="deck" hidden>
   <div id="stage"><img id="slide" alt=""></div>
   <div id="bar">
-    <button id="back" aria-label="Previous slide">&lsaquo; Back</button>
     <button id="list" aria-label="Choose a day">Days</button>
     <button id="radio" data-state="off">♪ Radio</button>
     <span id="playing" hidden><span></span></span>
-    <button id="timer" hidden></button>
-    <span id="timers"></span>
+    <button id="tbtn" aria-label="Timers">⏱ Timers</button>
     <span id="where"></span>
-    <button id="next" aria-label="Next slide">Next &rsaquo;</button>
   </div>
   <div id="picker" hidden>
     <div id="stations">
@@ -119,7 +141,13 @@
   </div>
 </div>
 <button id="chiptap" hidden></button>
-<div id="alarm" hidden><h2></h2><p class="what"></p><p>Tap anywhere to stop</p></div>
+<div id="tmenu" hidden>
+  <div id="tsheet">
+    <div class="head"><h2>Timers</h2><button id="tclose">Close</button></div>
+    <div id="tlist"></div>
+  </div>
+</div>
+<div id="alarm" hidden><h2></h2><p class="what"></p><p>Tap anywhere to stop</p><button class="more"></button></div>
 <div id="days" hidden></div>
 <button id="send" hidden>Send to Hub</button>
 <audio id="stream" preload="none"></audio>
@@ -177,10 +205,6 @@ function draw() {
   $('slide').src = src(r.deck, s);
   $('slide').alt = r.dish + ', slide ' + s + ' of ' + n;
   $('where').textContent = s + ' / ' + n + '  ·  ' + r.dish;
-  $('back').disabled = s === 1 && current.index === 0;
-  const more = current.index < current.list.length - 1;
-  $('next').disabled = s === n && !more;
-  $('next').innerHTML = s === n && more ? 'Next dish &rsaquo;' : 'Next &rsaquo;';
   for (const k of [s - 1, s + 1]) {   // fetch the neighbours now, so a tap shows them at once
     if (k >= 1 && k <= n) new Image().src = src(r.deck, k);
   }
@@ -274,8 +298,6 @@ $('stage').addEventListener('touchend', (e) => {
   if (Math.abs(dx) > 60) { e.preventDefault(); step(dx < 0 ? 1 : -1); }
 });
 $('stage').addEventListener('click', (e) => { step(e.clientX < innerWidth / 3 ? -1 : 1); });
-$('back').onclick = () => step(-1);
-$('next').onclick = () => step(1);
 $('list').onclick = () => showDays('');
 addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight' || e.key === ' ') step(1);
@@ -627,13 +649,20 @@ if (/CrKey/.test(navigator.userAgent)) {
 
 // Timers. Asking the Hub for a timer takes it over and ends this cast, so the page keeps its own: a step
 // with a wait has a timer chip, top right on its slide, and decks.json gives each one's name and length
-// (hub-images.py reads them off the deck). Tapping the chip, or the bar's ⏱ button, starts it; the bar
-// shows each running timer, and tapping one twice stops it. When one's up, the screen flashes and rings
-// until someone taps it. They're kept in this browser's storage, so sending the page again keeps them.
-const TIMERS_KEY = 'hub-timers', RING_FOR = 5 * 60e3, CONFIRM_FOR = 3000;
-let timers = [], confirming = null, confirmTimer = 0, tickTimer = 0;
+// (hub-images.py reads them off the deck). Tapping the chip, or the bar's ⏱ button, opens the timers menu,
+// where a step's timer can be nudged up or down before it starts, and any timer nudged, paused, or stopped
+// (a second tap confirms) while it runs. Where the chip gives a range, like "6–8 min", it starts at the low
+// end and the menu says the range. When one's up, the screen flashes and rings until someone taps it, or
+// gives it a bit longer. They're kept in this browser's storage, so sending the page again keeps them.
+// A running timer has `end`, when it's up; a paused one has `paused`, the ms it had left, instead.
+const TIMERS_KEY = 'hub-timers', RING_FOR = 5 * 60e3, CONFIRM_FOR = 3000, MENU_IDLE = 30e3;
+let timers = [], drafts = {}, confirming = null, confirmTimer = 0, tickTimer = 0, menuTimer = 0, menuShape = '';
+const keyOf = (t) => t.deck + '#' + t.slide;
+const isPaused = (t) => t.paused != null;
+const left = (t, now) => isPaused(t) ? t.paused : t.end - now;
+const stale = (t, now) => !isPaused(t) && now - t.end > 3600e3;
 function loadTimers() {
-  try { timers = (JSON.parse(localStorage.getItem(TIMERS_KEY) || '[]') || []).filter((t) => Date.now() - t.end < 3600e3); }
+  try { timers = (JSON.parse(localStorage.getItem(TIMERS_KEY) || '[]') || []).filter((t) => !stale(t, Date.now())); }
   catch (e) { timers = []; }
 }
 function keepTimers() {
@@ -643,33 +672,48 @@ function clock(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
   return (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60);
 }
+// How far one tap of − or + moves a timer: half a minute for a short one, 15 minutes for one in hours.
+const nudge = (seconds) => seconds < 120 ? 30 : seconds < 3600 ? 60 : 900;
+const nudgeText = (seconds) => { const n = nudge(seconds); return n < 60 ? n + ' sec' : n / 60 + ' min'; };
+// A range on the chip, like "6–8 min", for the menu to say; hub-images.py has already taken its low end.
+function rangeOf(chip) { return /\d\s*[–-]\s*\d/.test(chip || '') ? chip : ''; }
 function slideTimer() {   // the timer on the slide that's up, as decks.json gives it, or null
   if (!current || $('deck').hidden) return null;
   const r = current.list[current.index], t = decks[r.deck] && decks[r.deck].timers;
   return t && t[current.slide] ? Object.assign({ deck: r.deck, slide: current.slide, dish: r.dish }, t[current.slide]) : null;
 }
 const running = (t) => t && timers.find((x) => x.deck === t.deck && x.slide === t.slide);
-function startTimer(t) {
-  timers = timers.filter((x) => !(x.deck === t.deck && x.slide === t.slide));
+function startTimer(t, seconds) {
+  timers = timers.filter((x) => keyOf(x) !== keyOf(t));
   timers.push({ name: t.name, seconds: t.seconds, deck: t.deck, slide: t.slide, dish: t.dish,
-                end: Date.now() + t.seconds * 1000 });
+                end: Date.now() + seconds * 1000 });
+  delete drafts[keyOf(t)];
   keepTimers();
   primeRing();
-  note('timer started: ' + t.name + ', ' + clock(t.seconds * 1000));
-  showTimers();
+  note('timer started: ' + t.name + ', ' + clock(seconds * 1000));
+}
+function adjust(t, by) {   // by: +1 or −1 nudges; a timer that's up gets a fresh nudge from now
+  const ms = nudge(t.seconds) * 1000 * by, now = Date.now();
+  if (isPaused(t)) t.paused = Math.max(0, t.paused + ms);
+  else t.end = (t.end <= now && by > 0 ? now : t.end) + ms;
+  keepTimers();
+}
+function pause(t) {
+  if (isPaused(t)) { t.end = Date.now() + t.paused; delete t.paused; }
+  else { t.paused = Math.max(0, t.end - Date.now()); delete t.end; }
+  keepTimers();
+  note('timer ' + (isPaused(t) ? 'paused: ' : 'resumed: ') + t.name);
 }
 function stopTimer(t) {
   timers = timers.filter((x) => x !== t);
   keepTimers();
   note('timer stopped: ' + t.name);
-  showTimers();
 }
 function askToStop(key, t) {   // the first tap asks, the second within a few seconds stops it
+  clearTimeout(confirmTimer);
   if (confirming === key) { confirming = null; stopTimer(t); return; }
   confirming = key;
-  clearTimeout(confirmTimer);
   confirmTimer = setTimeout(() => { confirming = null; showTimers(); }, CONFIRM_FOR);
-  showTimers();
 }
 function placeChip(t) {
   const tap = $('chiptap'), img = $('slide').getBoundingClientRect();
@@ -684,26 +728,118 @@ function placeChip(t) {
   tap.style.fontSize = 0.3 * inch + 'px';
   tap.hidden = false;
 }
+
+// The menu: this slide's timer first, if it hasn't started, then every timer there is, soonest first.
+// Its rows are built afresh only when what's in them changes, and otherwise just have their clocks
+// rewritten, so a tap never lands on a button that's been swapped out from under it.
+const menu = $('tmenu'), list = $('tlist');
+function menuRows(now) {
+  const here = slideTimer(), rows = [];
+  if (here && !running(here)) rows.push({ kind: 'draft', key: keyOf(here), t: here });
+  const order = (t) => isPaused(t) ? 1e15 + t.paused : t.end;
+  for (const t of timers.slice().sort((a, b) => order(a) - order(b)))
+    rows.push({ kind: isPaused(t) ? 'paused' : t.end <= now ? 'done' : 'running', key: keyOf(t), t });
+  return rows;
+}
+function draftSecs(t) { return drafts[keyOf(t)] || t.seconds; }
+function drawMenu() {
+  const now = Date.now(), rows = menuRows(now), here = slideTimer();
+  const shape = rows.map((r) => r.kind + ':' + r.key + (confirming === r.key ? '!' : '') +
+    (r.kind === 'draft' ? ':' + draftSecs(r.t) : '')).join('|');
+  if (shape !== menuShape) {
+    menuShape = shape;
+    list.replaceChildren(...rows.map((r) => {
+      const t = r.t, row = document.createElement('div'), n = nudgeText(t.seconds);
+      row.className = 'row ' + r.kind;
+      row.dataset.key = r.key;
+      const what = document.createElement('div'), small = document.createElement('small');
+      what.className = 'what';
+      what.textContent = t.name.replace(/^./, (c) => c.toUpperCase());
+      const range = r.kind === 'draft' && rangeOf(t.chip);
+      small.textContent = [here && keyOf(here) === r.key && r.kind !== 'draft' ? 'this step' : t.dish,
+                           range && 'recipe says ' + range].filter(Boolean).join(' · ');
+      what.appendChild(small);
+      const ctl = document.createElement('div');
+      ctl.className = 'ctl';
+      const btn = (act, text, cls) => {
+        const el = Object.assign(document.createElement('button'), { className: cls || '', textContent: text });
+        el.dataset.act = act;
+        return el;
+      };
+      const clockBox = Object.assign(document.createElement('span'), { className: 'clock' });
+      if (r.kind === 'done') ctl.append(clockBox, btn('plus', '+' + n, 'go'), btn('clear', 'Clear', 'stop'));
+      else {
+        ctl.append(btn('minus', '−' + n), clockBox, btn('plus', '+' + n));
+        if (r.kind === 'draft') ctl.append(btn('start', '▶ Start', 'go'));
+        else ctl.append(btn('pause', r.kind === 'paused' ? '▶ Resume' : '⏸ Pause', 'go'),
+                        btn('stop', confirming === r.key ? 'Stop?' : 'Stop', 'stop' + (confirming === r.key ? ' confirm' : '')));
+      }
+      row.append(what, ctl);
+      return row;
+    }));
+    if (!rows.length) list.innerHTML = '<p class="empty">No timers going. A step with a wait has a timer, top right on its slide.</p>';
+  }
+  for (const row of list.querySelectorAll('.row')) {   // the clocks, and whether − can go any lower
+    const r = rows.find((x) => x.key === row.dataset.key);
+    if (!r) continue;
+    const ms = r.kind === 'draft' ? draftSecs(r.t) * 1000 : left(r.t, now), min = nudge(r.t.seconds) * 1000;
+    row.querySelector('.clock').textContent = r.kind === 'done' ? 'Done' : clock(ms);
+    const minus = row.querySelector('[data-act="minus"]');
+    if (minus) minus.disabled = ms <= min;
+  }
+}
+function openMenu(open) {
+  menu.hidden = !open;
+  clearTimeout(menuTimer);
+  if (open) { menuShape = ''; drawMenu(); idleMenu(); }
+}
+function idleMenu() {   // left open and untouched, it closes by itself so the slide's back in view
+  clearTimeout(menuTimer);
+  menuTimer = setTimeout(() => openMenu(false), MENU_IDLE);
+}
+menu.addEventListener('pointerdown', idleMenu);
+menu.onclick = (e) => {
+  if (e.target === menu || e.target.id === 'tclose') { openMenu(false); return; }
+  const b = e.target.closest('button[data-act]'), row = b && b.closest('.row');
+  if (!row) return;
+  const act = b.dataset.act, key = row.dataset.key, t = timers.find((x) => keyOf(x) === key);
+  if (act !== 'stop' && confirming) { confirming = null; clearTimeout(confirmTimer); }
+  if (!t) {   // this slide's timer, not started yet
+    const here = slideTimer();
+    if (!here || keyOf(here) !== key) return;
+    const step = nudge(here.seconds);
+    if (act === 'minus') drafts[key] = Math.max(step, draftSecs(here) - step);
+    else if (act === 'plus') drafts[key] = Math.min(24 * 3600, draftSecs(here) + step);
+    else if (act === 'start') { startTimer(here, draftSecs(here)); openMenu(false); }
+  } else if (act === 'minus') adjust(t, -1);
+  else if (act === 'plus') adjust(t, 1);
+  else if (act === 'pause') pause(t);
+  else if (act === 'stop') askToStop(key, t);
+  else if (act === 'clear') stopTimer(t);
+  showTimers();
+};
+document.addEventListener('keydown', (e) => {   // while the menu's open, keys don't turn the slides
+  if (menu.hidden) return;
+  e.stopPropagation();
+  if (e.key === 'Escape') openMenu(false);
+});
+
 function showTimers() {
   const now = Date.now();
-  if (timers.some((t) => now - t.end > 3600e3)) { timers = timers.filter((t) => now - t.end <= 3600e3); keepTimers(); }
-  const here = slideTimer(), mine = running(here), tap = $('chiptap'), start = $('timer');
+  if (timers.some((t) => stale(t, now))) { timers = timers.filter((t) => !stale(t, now)); keepTimers(); }
+  const here = slideTimer(), mine = running(here), tap = $('chiptap');
   placeChip(here);
-  tap.className = !here ? '' : confirming === 'chip' ? 'confirm' : mine ? 'running' : 'idle';
-  tap.textContent = !here ? '' : confirming === 'chip' ? 'Stop?' : mine ? clock(mine.end - now) : '';
-  tap.setAttribute('aria-label', !here ? '' : mine ? 'Stop the ' + here.name + ' timer' : 'Start the ' + here.name + ' timer');
-  start.hidden = !here || !!mine;
-  if (here) start.textContent = narrow.matches ? '⏱ ' + clock(here.seconds * 1000)
-                                               : '⏱ Start ' + here.name + ' (' + clock(here.seconds * 1000) + ')';
-  const box = $('timers');
-  box.replaceChildren(...timers.slice().sort((a, b) => a.end - b.end).map((t) => {
-    const b = document.createElement('button'), key = t.deck + '#' + t.slide, done = t.end <= now;
-    b.className = confirming === key ? 'confirm' : done ? 'done' : '';
-    b.textContent = confirming === key ? 'Stop ' + t.name + '?' : t.name + ' ' + (done ? 'done' : clock(t.end - now));
-    b.onclick = () => askToStop(key, t);
-    return b;
-  }));
-  ring(timers.filter((t) => t.end <= now && now - t.end < RING_FOR * 2));
+  tap.className = !here ? '' : !mine ? 'idle' : isPaused(mine) ? 'paused' : 'running';
+  tap.textContent = !mine ? '' : (isPaused(mine) ? '⏸ ' : '') + clock(left(mine, now));
+  tap.setAttribute('aria-label', here ? 'Timer for ' + here.name : '');
+  // The bar's button: the soonest timer, and how many more there are.
+  const go = timers.filter((t) => !isPaused(t)).sort((a, b) => a.end - b.end), b = $('tbtn');
+  const first = go[0] || timers[0], more = timers.length > 1 ? ' +' + (timers.length - 1) : '';
+  const done = !!go[0] && go[0].end <= now;
+  b.className = done ? 'done' : timers.length ? 'on' : '';
+  b.textContent = !first ? '⏱ Timers' : '⏱ ' + (done ? 'Done' : (isPaused(first) ? '⏸ ' : '') + clock(left(first, now))) + more;
+  if (!menu.hidden) drawMenu();
+  ring(timers.filter((t) => !isPaused(t) && t.end <= now && now - t.end < RING_FOR * 2));
   clearInterval(tickTimer);
   if (timers.length) tickTimer = setInterval(showTimers, 250);
 }
@@ -743,6 +879,7 @@ function ring(due) {
   }
   box.querySelector('h2').textContent = 'Time’s up: ' + due.map((t) => t.name).join(', ');
   box.querySelector('.what').textContent = [...new Set(due.map((t) => t.dish).filter(Boolean))].join(', ');
+  box.querySelector('.more').textContent = '+' + nudgeText(Math.min(...due.map((t) => t.seconds))) + ' more';
   const fresh = due.some((t) => Date.now() - t.end < RING_FOR);
   if (fresh && ringer.paused) {
     if (!ringer.src) ringer.src = beeps();
@@ -751,19 +888,14 @@ function ring(due) {
     note('ringing: ' + due.map((t) => t.name).join(', '));
   } else if (!fresh && !ringer.paused) ringer.pause();
 }
-$('alarm').onclick = () => {
-  timers = timers.filter((t) => !ringing.includes(t));
+$('alarm').onclick = (e) => {
+  if (e.target.closest('.more')) for (const t of ringing) adjust(t, 1);   // a bit longer, as on a range
+  else timers = timers.filter((t) => !ringing.includes(t));
   keepTimers();
   showTimers();
 };
-$('chiptap').onclick = (e) => {
-  e.stopPropagation();
-  const t = slideTimer(), mine = running(t);
-  if (!t) return;
-  if (mine) askToStop('chip', mine);
-  else startTimer(t);
-};
-$('timer').onclick = () => { const t = slideTimer(); if (t && !running(t)) startTimer(t); };
+$('chiptap').onclick = (e) => { e.stopPropagation(); if (slideTimer()) openMenu(true); };
+$('tbtn').onclick = () => openMenu(true);
 $('slide').addEventListener('load', () => showTimers());
 addEventListener('resize', () => showTimers());
 loadTimers();
