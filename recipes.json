@@ -1,86 +1,4 @@
 {
-  "2026-12-07": [
-    {
-      "dish": "Pigs in blankets with whisked mash and onion gravy",
-      "deck": "1BRGNmbszWOtb7O5DLABWtnjMoQDv_VZXA0Ueb3TjqbY",
-      "doc": "1uWPj04jWM8nc1tqdAAYY_HeKFpIGctkXD2c4CwevPWw",
-      "before": {
-        "morning": "The 6 Cumberland sausages out of the freezer and into the fridge.",
-        "night": "Ocado put away, with the frozen prawns and squid tubes in the freezer. Two boxes of coq au vin in the fridge for Monday's lunches, and the rest of the pear tart for dessert."
-      }
-    }
-  ],
-  "2026-12-08": [
-    {
-      "dish": "New England clam chowder",
-      "deck": "17_Lo_lZjdxqKiLc6UssaLfc_LtItzrorjzPBLCDR66k",
-      "doc": "1GrRcBVvua2_JEz9iK6L88S30yFD-w-fmBi4h_6eDYOE",
-      "before": {
-        "morning": "Snow's clams from Amazon checked as on their way for Tuesday (Justin); if not, swap Tuesday's and Thursday's dinners.",
-        "night": "Two lasagne portions out of the freezer and into the fridge, for Tuesday's lunches."
-      }
-    }
-  ],
-  "2026-12-09": [
-    {
-      "dish": "Tagliatelle al ragù with a tomato and cucumber salad",
-      "deck": "1VIUnBqO7LJFNV861F9TRJcriLNglu8hUzV-YvoqKa2k",
-      "doc": "1nV_3de3T-osFuzsrsYrbKVdJ_8S8qWgpaTQPMlnChsc",
-      "before": {
-        "morning": "About 300 g of ragù out of the freezer and into the fridge.",
-        "night": "Aurora's chowder lunch boxed in the fridge, with 2 crackers in a bag."
-      }
-    }
-  ],
-  "2026-12-10": [
-    {
-      "dish": "Cod and chorizo stew from the freezer, with toasted pittas",
-      "deck": "1fK8o4La8XHE6zl0et03QLCDSvZN3pGwXAD-nn8AdepI",
-      "doc": "1ogiYCATSnSYr1qlh9hYmQCKVfIDfJH6YutnmEg7LQFQ",
-      "before": {
-        "morning": "Two portions of cod and chorizo stew, and about 150 g more ragù for Thursday's lunches, out of the freezer and into the fridge.",
-        "night": "Thursday's lunch pasta boxed in the fridge."
-      }
-    }
-  ],
-  "2026-12-11": [
-    {
-      "dish": "Sri Lankan chicken curry with rice and green beans",
-      "deck": "1RJkQNEPHRd5ASCC08JE-eGc8zzFPVBIXY3Dxrojuo90",
-      "doc": "1t7RQDPbQ-j9NJ4ROF4EU2iP6jVOd6G4KUKVxyU8LZps",
-      "before": {
-        "morning": "Chicken breast and 2 lasagne portions out of the freezer and into the fridge.",
-        "night": "The mangoes out of the freezer and into the fridge."
-      }
-    }
-  ],
-  "2026-12-12": [
-    {
-      "dish": "Slow-cooker frijoles charros",
-      "deck": "1ZMCEsnQgO5DP0QBibZxEPj6Mcc92W7BuJ2bQ3PNzaWw",
-      "doc": "1j2CgFKlhLholNq4GqElmLHsLKmeX6lpUEPHqGtrzsGs",
-      "before": {
-        "morning": "The chorizo ring and the rest of the lardons out of the freezer and into the fridge.",
-        "night": "Justin's curry lunch boxed in the fridge. Chorizo and lardons in the fridge, ready for Leo to start at 10:15 and have the slow cooker on by 11:00."
-      }
-    }
-  ],
-  "2026-12-13": [
-    {
-      "dish": "Seafood paella with alioli",
-      "deck": "15ov05__Fz4I0uoVwdSD9aqynfFs1kVYIvUFqVXoE-Fk",
-      "doc": "1KhcR_Nt1-8OkEihFczhCOTCDIfPlqbOLkGwwcYAmcB8",
-      "before": {
-        "morning": "A 300 ml pot of double cream bought near home, for the Yule log.",
-        "night": "Spare beans in 3 boxes in the freezer. Prawns and squid tubes out of the freezer and into the fridge, in a covered bowl."
-      }
-    },
-    {
-      "dish": "Yule log",
-      "deck": "1_w4NSbRP45fi4Mwg-8fp5uE779k4AXYPQVYY159yJ5E",
-      "doc": "1axxyBUBuh2K_hCdWT51oVS8rzWtLX5XcOdCY748oozg"
-    }
-  ],
   "2026-12-14": [
     {
       "dish": "Slow-cooker ribollita",
@@ -147,6 +65,83 @@
       "dish": "Apple and pecan crumble with custard",
       "deck": "1iNGgQLH9hB7XhXRmHjHxK0xof8jys_4oWzNU6OfoXRQ",
       "doc": "1fWMeO8iCpskeSzUjr3GdsfhprpBLsgVv5qm77K-jQvY"
+    }
+  ],
+  "2026-12-21": [
+    {
+      "dish": "Coq au vin from the freezer, with petits pois",
+      "deck": "1UYHn-QJ5ACb_Bxbz-myutNLKFGTXlrzgTEOcIVZYA1M",
+      "doc": "1fnt3L43U1ZlNa_IeONlOxoZ1G05Ain30sfRCptJ_snE",
+      "before": {
+        "night": "2 portions of coq au vin with mash, and 2 boxes of dal makhani for Monday's lunch, out of the freezer and into the fridge."
+      }
+    }
+  ],
+  "2026-12-22": [
+    {
+      "dish": "Tagliatelle al ragù from the freezer, with little gem",
+      "deck": "19OctiC7S81yr9zsOxZgcNkQh30UK5Y-d5yNzZgRSSeA",
+      "doc": "1BfxjsRtMNyzaWMoOdnSY_cmPb-wqOc8OXxOQjBb5mNI",
+      "before": {
+        "morning": "About 350 g of the ragù (half what's left) out of the freezer and into the fridge.",
+        "night": "2 boxes of frijoles charros, for Tuesday's lunch, out of the freezer and into the fridge. The Ocado put away, with the gammon in the freezer if its date is before the 25th."
+      }
+    }
+  ],
+  "2026-12-23": [
+    {
+      "dish": "Braised lamb shanks with mash, gremolata, glazed carrots, and confit cabbage",
+      "deck": "1oDi6k3bMtOqbWKy3gOufWFRt4RsDTwE4_LzDiWVcOpA",
+      "doc": "1KUtaU-d6t6bZWzU2Xtb7WWpMcveJqor3oFZlh7GPxhQ",
+      "before": {
+        "morning": "The other 2 portions of coq au vin, for Wednesday's lunch, out of the freezer and into the fridge.",
+        "night": "COOK's five meals in the freezer. Justin starts the shanks at 14:30 tomorrow."
+      }
+    }
+  ],
+  "2026-12-24": [
+    {
+      "dish": "COOK King Prawn Linguine, with little gem and lemon",
+      "deck": "1mMFTrOpvOPo-vIovwvFjsiFdmnaTW7xN_TgeHpGyPfE",
+      "doc": "1uFKLvyCY5e-ptOYRoNdhUAa0MdqtqiCcIIhfKOOs0Vg",
+      "before": {
+        "morning": "The cod stew and the last box of dal, for Thursday's lunch, out of the freezer and into the fridge, and the gammon too if it was frozen."
+      }
+    }
+  ],
+  "2026-12-25": [
+    {
+      "dish": "Honey-glazed gammon with roast potatoes and sprouts with pancetta",
+      "deck": "1tHbAKe80rNsrTKAK6sLFFB21D2om4-tQ6fvlCVytJBQ",
+      "doc": "1uu0Q0jMff0wSmHzSqYuhjMdZBrOmUvv7cyDQz0R0oPw",
+      "before": {
+        "night": "The gammon in the fridge, out at 11:30 tomorrow. Aurora poaches the pears at 10:30."
+      }
+    },
+    {
+      "dish": "Poires belle Hélène",
+      "deck": "1fY5Bxejny4WC4HS5yl0ujYtgckaBs31Cxx54dgBjccs",
+      "doc": "1BrhukigFhORCEvy8MRjXpdhf1FFUZIKvuEWC9N_-JrQ"
+    }
+  ],
+  "2026-12-26": [
+    {
+      "dish": "Slow-cooker split pea and ham soup",
+      "deck": "18TKCR7_6GV_H4I1-7atk_OcTpPxX7nDfcCH5Rs6AoeU",
+      "doc": "14j_FlpQT7bE7qQQc3u8-i5Ihsg3e4BpEdauIX1KjSdw",
+      "before": {
+        "night": "About 300 g of the ham wrapped in the fridge for Leo's soup and the sandwiches, and the rest sliced and frozen. Leo starts at 10:15."
+      }
+    }
+  ],
+  "2026-12-27": [
+    {
+      "dish": "Linguine alle vongole with fennel and orange salad",
+      "deck": "1MqdtvGC2It9oqbtEoZR7h0jEICb_iLzslw-jdl9ruGs",
+      "doc": "1hJX6NBXHH4mUF8soeDqKPO1h6LymyPXreXqXmpsHdmI",
+      "before": {
+        "night": "2 tins of Snow's clams out of the cupboard. Lunch is at 14:00: Leo's jug at 13:00, Aurora's dessert at 13:10."
+      }
     }
   ]
 }

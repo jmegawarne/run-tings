@@ -15,59 +15,53 @@
    }
   }
  },
- "15ov05__Fz4I0uoVwdSD9aqynfFs1kVYIvUFqVXoE-Fk": {
-  "title": "Seafood paella with alioli",
-  "slides": 21,
+ "18TKCR7_6GV_H4I1-7atk_OcTpPxX7nDfcCH5Rs6AoeU": {
+  "title": "Slow-cooker split pea and ham soup",
+  "slides": 19,
   "timers": {
-   "6": {
-    "name": "carrots",
-    "seconds": 360,
-    "chip": "6–8 min"
-   },
-   "11": {
-    "name": "step 6",
-    "seconds": 180,
-    "chip": "3 min"
-   },
-   "12": {
-    "name": "onion",
-    "seconds": 300,
-    "chip": "11 min"
-   },
-   "13": {
-    "name": "step 8",
-    "seconds": 60,
-    "chip": "1 min"
+   "8": {
+    "name": "soup",
+    "seconds": 21600,
+    "chip": "6 hours"
    },
    "15": {
-    "name": "paella",
-    "seconds": 600,
-    "chip": "18 min"
-   },
-   "17": {
-    "name": "seafood",
-    "seconds": 300,
-    "chip": "5 min"
-   },
-   "18": {
-    "name": "step 13",
-    "seconds": 60,
-    "chip": "1–2 min"
-   },
-   "19": {
-    "name": "rest",
-    "seconds": 300,
-    "chip": "5 min"
+    "name": "ham",
+    "seconds": 900,
+    "chip": "15 min"
    }
   }
  },
- "17_Lo_lZjdxqKiLc6UssaLfc_LtItzrorjzPBLCDR66k": {
-  "title": "New England clam chowder",
-  "slides": 16
+ "19OctiC7S81yr9zsOxZgcNkQh30UK5Y-d5yNzZgRSSeA": {
+  "title": "Tagliatelle al ragù from the freezer, with little gem",
+  "slides": 13,
+  "timers": {
+   "8": {
+    "name": "ragù",
+    "seconds": 600,
+    "chip": "10 min"
+   },
+   "9": {
+    "name": "tagliatelle",
+    "seconds": 480,
+    "chip": "8 min"
+   }
+  }
  },
- "1BRGNmbszWOtb7O5DLABWtnjMoQDv_VZXA0Ueb3TjqbY": {
-  "title": "Pigs in blankets with whisked mash and onion gravy",
-  "slides": 18
+ "1MqdtvGC2It9oqbtEoZR7h0jEICb_iLzslw-jdl9ruGs": {
+  "title": "Linguine alle vongole with fennel and orange salad",
+  "slides": 15,
+  "timers": {
+   "10": {
+    "name": "linguine",
+    "seconds": 540,
+    "chip": "9 min"
+   },
+   "12": {
+    "name": "sauce",
+    "seconds": 180,
+    "chip": "3 min"
+   }
+  }
  },
  "1NW9nYZUG_DMsPgCmiROfw6tVUJxxRNuuOW7jMdxNxBc": {
   "title": "Prawn giouvetsi",
@@ -85,47 +79,6 @@
    },
    "11": {
     "name": "pecans",
-    "seconds": 240,
-    "chip": "4 min"
-   }
-  }
- },
- "1RJkQNEPHRd5ASCC08JE-eGc8zzFPVBIXY3Dxrojuo90": {
-  "title": "Sri Lankan chicken curry with rice and green beans",
-  "slides": 19,
-  "timers": {
-   "8": {
-    "name": "rice",
-    "seconds": 720,
-    "chip": "12 min"
-   },
-   "9": {
-    "name": "step 4",
-    "seconds": 30,
-    "chip": "30 sec"
-   },
-   "10": {
-    "name": "onion",
-    "seconds": 360,
-    "chip": "6 min"
-   },
-   "11": {
-    "name": "step 6",
-    "seconds": 60,
-    "chip": "1 min"
-   },
-   "12": {
-    "name": "step 7",
-    "seconds": 120,
-    "chip": "2 min"
-   },
-   "13": {
-    "name": "curry",
-    "seconds": 600,
-    "chip": "10 min"
-   },
-   "14": {
-    "name": "beans",
     "seconds": 240,
     "chip": "4 min"
    }
@@ -152,86 +105,24 @@
    }
   }
  },
- "1VIUnBqO7LJFNV861F9TRJcriLNglu8hUzV-YvoqKa2k": {
-  "title": "Tagliatelle al ragù with a tomato and cucumber salad",
-  "slides": 16,
+ "1UYHn-QJ5ACb_Bxbz-myutNLKFGTXlrzgTEOcIVZYA1M": {
+  "title": "Coq au vin from the freezer, with petits pois",
+  "slides": 12,
   "timers": {
-   "8": {
-    "name": "ragù",
-    "seconds": 480,
-    "chip": "8–10 min"
-   },
-   "9": {
-    "name": "pasta",
-    "seconds": 360,
-    "chip": "6–8 min"
-   },
-   "10": {
-    "name": "pastéis",
-    "seconds": 1200,
-    "chip": "20 min"
-   },
-   "13": {
-    "name": "step 9",
-    "seconds": 60,
-    "chip": "1 min"
-   }
-  }
- },
- "1ZMCEsnQgO5DP0QBibZxEPj6Mcc92W7BuJ2bQ3PNzaWw": {
-  "title": "Slow-cooker frijoles charros",
-  "slides": 20,
-  "timers": {
-   "9": {
-    "name": "chorizo",
-    "seconds": 480,
-    "chip": "8–10 min"
-   },
-   "10": {
-    "name": "onion",
-    "seconds": 300,
-    "chip": "5 min"
-   },
-   "12": {
-    "name": "slow cooker",
-    "seconds": 21600,
-    "chip": "6 hours"
-   },
-   "14": {
-    "name": "rice",
+   "6": {
+    "name": "coq au vin",
     "seconds": 720,
     "chip": "12 min"
    },
-   "19": {
-    "name": "step 14",
-    "seconds": 120,
-    "chip": "2–3 min"
-   }
-  }
- },
- "1_w4NSbRP45fi4Mwg-8fp5uE779k4AXYPQVYY159yJ5E": {
-  "title": "Yule log",
-  "slides": 15,
-  "timers": {
-   "6": {
-    "name": "whisking",
-    "seconds": 300,
-    "chip": "5–6 min"
-   },
    "8": {
-    "name": "sponge",
-    "seconds": 480,
-    "chip": "8–9 min"
+    "name": "mash",
+    "seconds": 240,
+    "chip": "4 min"
    },
    "9": {
-    "name": "cooling",
-    "seconds": 2700,
-    "chip": "45 min"
-   },
-   "10": {
-    "name": "ganache",
-    "seconds": 2700,
-    "chip": "45 min"
+    "name": "peas",
+    "seconds": 180,
+    "chip": "3 min"
    }
   }
  },
@@ -277,14 +168,19 @@
    }
   }
  },
- "1fK8o4La8XHE6zl0et03QLCDSvZN3pGwXAD-nn8AdepI": {
-  "title": "Cod and chorizo stew from the freezer, with toasted pittas",
-  "slides": 10,
+ "1fY5Bxejny4WC4HS5yl0ujYtgckaBs31Cxx54dgBjccs": {
+  "title": "Poires belle Hélène",
+  "slides": 14,
   "timers": {
-   "5": {
-    "name": "stew",
-    "seconds": 480,
-    "chip": "8–10 min"
+   "7": {
+    "name": "pears",
+    "seconds": 1500,
+    "chip": "25 min"
+   },
+   "12": {
+    "name": "pecans",
+    "seconds": 180,
+    "chip": "3 min"
    }
   }
  },
@@ -296,6 +192,58 @@
     "name": "crumble",
     "seconds": 1800,
     "chip": "30 min"
+   }
+  }
+ },
+ "1mMFTrOpvOPo-vIovwvFjsiFdmnaTW7xN_TgeHpGyPfE": {
+  "title": "COOK King Prawn Linguine, with little gem and lemon",
+  "slides": 12,
+  "timers": {
+   "8": {
+    "name": "linguine",
+    "seconds": 2100,
+    "chip": "35 min"
+   }
+  }
+ },
+ "1oDi6k3bMtOqbWKy3gOufWFRt4RsDTwE4_LzDiWVcOpA": {
+  "title": "Braised lamb shanks with mash, gremolata, glazed carrots, and confit cabbage",
+  "slides": 23,
+  "timers": {
+   "6": {
+    "name": "browning",
+    "seconds": 600,
+    "chip": "10 min"
+   },
+   "7": {
+    "name": "veg",
+    "seconds": 300,
+    "chip": "5 min"
+   },
+   "9": {
+    "name": "lamb shanks",
+    "seconds": 9900,
+    "chip": "165 min"
+   },
+   "15": {
+    "name": "potatoes",
+    "seconds": 1200,
+    "chip": "20 min"
+   },
+   "16": {
+    "name": "cabbage",
+    "seconds": 1500,
+    "chip": "25 min"
+   },
+   "17": {
+    "name": "carrots",
+    "seconds": 720,
+    "chip": "12 min"
+   },
+   "19": {
+    "name": "sauce",
+    "seconds": 300,
+    "chip": "5 min"
    }
   }
  },
@@ -317,6 +265,47 @@
     "name": "beans",
     "seconds": 240,
     "chip": "4 min"
+   }
+  }
+ },
+ "1tHbAKe80rNsrTKAK6sLFFB21D2om4-tQ6fvlCVytJBQ": {
+  "title": "Honey-glazed gammon with roast potatoes and sprouts with pancetta",
+  "slides": 18,
+  "timers": {
+   "7": {
+    "name": "gammon",
+    "seconds": 3600,
+    "chip": "60 min"
+   },
+   "8": {
+    "name": "parboil",
+    "seconds": 480,
+    "chip": "8 min"
+   },
+   "10": {
+    "name": "roast potatoes",
+    "seconds": 2100,
+    "chip": "35 min"
+   },
+   "12": {
+    "name": "glaze",
+    "seconds": 1500,
+    "chip": "25 min"
+   },
+   "13": {
+    "name": "crackling",
+    "seconds": 900,
+    "chip": "15 min"
+   },
+   "14": {
+    "name": "sprouts",
+    "seconds": 720,
+    "chip": "12 min"
+   },
+   "15": {
+    "name": "resting",
+    "seconds": 600,
+    "chip": "10 min"
    }
   }
  }

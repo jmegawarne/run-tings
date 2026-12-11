@@ -1,25 +1,4 @@
 {
-  "2026-12-07": {
-    "dish": "Leftover coq au vin for lunch",
-    "doc": "1gahjHboBiEQVTld-ictpPJ5KO5NPKa9MXSVwk8N7PPA"
-  },
-  "2026-12-08": {
-    "dish": "Lasagne from the freezer for lunch",
-    "doc": "1FtVyg3woOU5htANuL8dff1TXdp1MXMxtwOV89Fwi_LA"
-  },
-  "2026-12-09": {
-    "dish": "Leftover clam chowder for lunch",
-    "doc": "1KW0s8tw6EeDeR32Co23T_cMEHAYVfr2LB8A2BdNhvNk"
-  },
-  "2026-12-10": {
-    "dish": "Leftover tagliatelle al ragù for lunch",
-    "doc": "1BuqqOU0m-sOWqoYonotVsLKeoErxFI5HeaAAr7njMgk"
-  },
-  "2026-12-11": {
-    "dish": "Lasagne from the freezer for lunch",
-    "doc": "1FtVyg3woOU5htANuL8dff1TXdp1MXMxtwOV89Fwi_LA"
-  },
-  "2026-12-12": "Chicken nugget pittas, and leftover curry for Justin",
   "2026-12-14": {
     "dish": "Egg and watercress sandwiches",
     "doc": "1eHNduV16EiEggX2Jz2W47Szw4ieq_YjwL34PDT9GdQ0"
@@ -37,5 +16,23 @@
     "dish": "Leftover chicken curry for lunch",
     "doc": "1kSeFFndF9p6rVnikzoj9tBcRg0xT2HPiALXGU2OAnos"
   },
-  "2026-12-19": "From the staples, like a jacket potato with feta, and leftover giouvetsi for Justin"
+  "2026-12-19": "From the staples, like a jacket potato with feta, and leftover giouvetsi for Justin",
+  "2026-12-21": {
+    "dish": "Dal makhani from the freezer for lunch",
+    "doc": "1YK-spjT3SUhio0i2Iuz69sw5k4tGGPpbvS_24kpsYzw"
+  },
+  "2026-12-22": {
+    "dish": "Frijoles charros wraps for lunch",
+    "doc": "1poOP5iJeR6G6Kv-2WUZtb44IvZafYfZ3gRxIyHFSgik"
+  },
+  "2026-12-23": {
+    "dish": "Coq au vin from the freezer for lunch",
+    "doc": "1M4kdkHFaObSf5inZXO-hHEBaGaEf8UxSPT7TKhakDCg"
+  },
+  "2026-12-24": {
+    "dish": "Cod stew and dal from the freezer for lunch",
+    "doc": "13x_Cc9wOp5fb9vH8I76JxUOZIrDFsJGA_BKsf_ccr1Q"
+  },
+  "2026-12-25": "Christmas lunch at 14:00",
+  "2026-12-26": "Ham sandwiches, from the staples"
 }
