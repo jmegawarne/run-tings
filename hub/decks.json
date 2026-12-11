@@ -196,13 +196,18 @@
   }
  },
  "1mMFTrOpvOPo-vIovwvFjsiFdmnaTW7xN_TgeHpGyPfE": {
-  "title": "COOK King Prawn Linguine, with little gem and lemon",
+  "title": "COOK Smoked Haddock & Prawn Risotto, with little gem and lemon",
   "slides": 12,
   "timers": {
-   "8": {
-    "name": "linguine",
-    "seconds": 2100,
-    "chip": "35 min"
+   "7": {
+    "name": "risotto",
+    "seconds": 420,
+    "chip": "7 min"
+   },
+   "9": {
+    "name": "risotto, second go",
+    "seconds": 240,
+    "chip": "4 min"
    }
   }
  },
