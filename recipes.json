@@ -1,40 +1,152 @@
 {
-  "2026-11-30": [
-    {"dish": "Air-fryer prawn tacos with lime slaw and avocado crema", "deck": "1QBt5aPzdcm_PGkTFlnO0GwR2AzBUacqdFSlwAqT_YAc", "doc": "11JiLsOBicM29ItWmvJPeeNeNrdtRmKPLneANWSbbdvo", "before": {"night": "220 g of the prawns in a covered bowl in the fridge to thaw, and the rest of the bag back in the freezer. Cod loins and green beans in the freezer. Chicken thighs and diced pork in the freezer. Beef shin in the fridge, or the freezer if its use-by is before Tuesday. Lardons in the freezer if their use-by is before Sunday 6th. Two portions of lasagne boxed in the fridge for Monday's lunches."}}
-  ],
-  "2026-12-01": [
-    {"dish": "Slow-cooker beef nihari", "deck": "1r3_rNxqLG3NRrMRLeRAQ5g95bF7dTy2_s-DLuqZZZGU", "doc": "1KNybpE5BY52VaJVGAlwd9P5uv_EwEcphZCXxYPhqzu0", "before": {"morning": "Beef shin out of the freezer and into the fridge, if it went in.", "night": "Mangoes out of the freezer and into the fridge, for Leo's lassi. Slow cooker on the worktop, ready for Justin to load before leaving for Southampton."}}
-  ],
-  "2026-12-02": [
-    {"dish": "Cod, chorizo, and butter bean stew", "deck": "10VIb61cwwu3afiwMAS0ZOPJGwSCHaqsvUgQIevVO_aE", "doc": "1g2uLHyh5wCKhbphD5CcqnCyitg3RosBiBVbhv3qdCpY", "before": {"morning": "Both packs of cod loins out of the freezer and into the fridge.", "night": "Wednesday's nihari lunches boxed in the fridge, with 2 naans. The rest of the nihari in 3 boxes in the freezer."}}
-  ],
-  "2026-12-05": [
-    {"dish": "Slow-cooker char siu pork", "deck": "1HLc1100ga19DnZ7deXYhDxZumqSULoCWId7a_bB-iwI", "doc": "1B2NvRz-GPFgKLPi3jRq_Erpv5rjJLX2Pou4ZbJldtrs", "before": {"morning": "Diced pork out of the freezer and into the fridge, and Sunday's chicken thighs too.", "night": "Pork in the fridge, not the freezer, ready for Leo to start at 10:15 and have the slow cooker on by 11:00."}}
-  ],
-  "2026-12-06": [
-    {"dish": "Coq au vin with whisked mash and buttered green beans", "deck": "1iXatqD177uejK5lN6im921lmiqffWMvDG_C3ySyuiI0", "doc": "1O-CBzChwuqfPB2qQzLp8ijzbKxwoZMP6-oNvI_lYMOw", "before": {"morning": "Mushrooms, pak choi, whole milk, and double cream bought near home. Lardons out of the freezer and into the fridge, if they went in.", "night": "Chicken in its Burgundy marinade in the fridge overnight (Justin, 10 minutes: step 1 of the recipe)."}},
-    {"dish": "Pear and almond tart", "deck": "1p4WaYghrJdW8k5fiFFVfzpBB24w5XBo0ZnSzy64PeHY", "doc": "1pcAhgwxlemcP_lfhcCYjrzIxZNUVKhLsVnjvZ5b0kP8"}
-  ],
   "2026-12-07": [
-    {"dish": "Pigs in blankets with whisked mash and onion gravy", "deck": "1BRGNmbszWOtb7O5DLABWtnjMoQDv_VZXA0Ueb3TjqbY", "doc": "1uWPj04jWM8nc1tqdAAYY_HeKFpIGctkXD2c4CwevPWw", "before": {"morning": "The 6 Cumberland sausages out of the freezer and into the fridge.", "night": "Ocado put away, with the frozen prawns and squid tubes in the freezer. Two boxes of coq au vin in the fridge for Monday's lunches, and the rest of the pear tart for dessert."}}
+    {
+      "dish": "Pigs in blankets with whisked mash and onion gravy",
+      "deck": "1BRGNmbszWOtb7O5DLABWtnjMoQDv_VZXA0Ueb3TjqbY",
+      "doc": "1uWPj04jWM8nc1tqdAAYY_HeKFpIGctkXD2c4CwevPWw",
+      "before": {
+        "morning": "The 6 Cumberland sausages out of the freezer and into the fridge.",
+        "night": "Ocado put away, with the frozen prawns and squid tubes in the freezer. Two boxes of coq au vin in the fridge for Monday's lunches, and the rest of the pear tart for dessert."
+      }
+    }
   ],
   "2026-12-08": [
-    {"dish": "New England clam chowder", "deck": "17_Lo_lZjdxqKiLc6UssaLfc_LtItzrorjzPBLCDR66k", "doc": "1GrRcBVvua2_JEz9iK6L88S30yFD-w-fmBi4h_6eDYOE", "before": {"morning": "Snow's clams from Amazon checked as on their way for Tuesday (Justin); if not, swap Tuesday's and Thursday's dinners.", "night": "Two lasagne portions out of the freezer and into the fridge, for Tuesday's lunches."}}
+    {
+      "dish": "New England clam chowder",
+      "deck": "17_Lo_lZjdxqKiLc6UssaLfc_LtItzrorjzPBLCDR66k",
+      "doc": "1GrRcBVvua2_JEz9iK6L88S30yFD-w-fmBi4h_6eDYOE",
+      "before": {
+        "morning": "Snow's clams from Amazon checked as on their way for Tuesday (Justin); if not, swap Tuesday's and Thursday's dinners.",
+        "night": "Two lasagne portions out of the freezer and into the fridge, for Tuesday's lunches."
+      }
+    }
   ],
   "2026-12-09": [
-    {"dish": "Tagliatelle al ragù with a tomato and cucumber salad", "deck": "1VIUnBqO7LJFNV861F9TRJcriLNglu8hUzV-YvoqKa2k", "doc": "1nV_3de3T-osFuzsrsYrbKVdJ_8S8qWgpaTQPMlnChsc", "before": {"morning": "About 300 g of ragù out of the freezer and into the fridge.", "night": "Aurora's chowder lunch boxed in the fridge, with 2 crackers in a bag."}}
+    {
+      "dish": "Tagliatelle al ragù with a tomato and cucumber salad",
+      "deck": "1VIUnBqO7LJFNV861F9TRJcriLNglu8hUzV-YvoqKa2k",
+      "doc": "1nV_3de3T-osFuzsrsYrbKVdJ_8S8qWgpaTQPMlnChsc",
+      "before": {
+        "morning": "About 300 g of ragù out of the freezer and into the fridge.",
+        "night": "Aurora's chowder lunch boxed in the fridge, with 2 crackers in a bag."
+      }
+    }
   ],
   "2026-12-10": [
-    {"dish": "Cod and chorizo stew from the freezer, with toasted pittas", "deck": "1fK8o4La8XHE6zl0et03QLCDSvZN3pGwXAD-nn8AdepI", "doc": "1ogiYCATSnSYr1qlh9hYmQCKVfIDfJH6YutnmEg7LQFQ", "before": {"morning": "Two portions of cod and chorizo stew, and about 150 g more ragù for Thursday's lunches, out of the freezer and into the fridge.", "night": "Thursday's lunch pasta boxed in the fridge."}}
+    {
+      "dish": "Cod and chorizo stew from the freezer, with toasted pittas",
+      "deck": "1fK8o4La8XHE6zl0et03QLCDSvZN3pGwXAD-nn8AdepI",
+      "doc": "1ogiYCATSnSYr1qlh9hYmQCKVfIDfJH6YutnmEg7LQFQ",
+      "before": {
+        "morning": "Two portions of cod and chorizo stew, and about 150 g more ragù for Thursday's lunches, out of the freezer and into the fridge.",
+        "night": "Thursday's lunch pasta boxed in the fridge."
+      }
+    }
   ],
   "2026-12-11": [
-    {"dish": "Sri Lankan chicken curry with rice and green beans", "deck": "1RJkQNEPHRd5ASCC08JE-eGc8zzFPVBIXY3Dxrojuo90", "doc": "1t7RQDPbQ-j9NJ4ROF4EU2iP6jVOd6G4KUKVxyU8LZps", "before": {"morning": "Chicken breast and 2 lasagne portions out of the freezer and into the fridge.", "night": "The mangoes out of the freezer and into the fridge."}}
+    {
+      "dish": "Sri Lankan chicken curry with rice and green beans",
+      "deck": "1RJkQNEPHRd5ASCC08JE-eGc8zzFPVBIXY3Dxrojuo90",
+      "doc": "1t7RQDPbQ-j9NJ4ROF4EU2iP6jVOd6G4KUKVxyU8LZps",
+      "before": {
+        "morning": "Chicken breast and 2 lasagne portions out of the freezer and into the fridge.",
+        "night": "The mangoes out of the freezer and into the fridge."
+      }
+    }
   ],
   "2026-12-12": [
-    {"dish": "Slow-cooker frijoles charros", "deck": "1ZMCEsnQgO5DP0QBibZxEPj6Mcc92W7BuJ2bQ3PNzaWw", "doc": "1j2CgFKlhLholNq4GqElmLHsLKmeX6lpUEPHqGtrzsGs", "before": {"morning": "The chorizo ring and the rest of the lardons out of the freezer and into the fridge.", "night": "Justin's curry lunch boxed in the fridge. Chorizo and lardons in the fridge, ready for Leo to start at 10:15 and have the slow cooker on by 11:00."}}
+    {
+      "dish": "Slow-cooker frijoles charros",
+      "deck": "1ZMCEsnQgO5DP0QBibZxEPj6Mcc92W7BuJ2bQ3PNzaWw",
+      "doc": "1j2CgFKlhLholNq4GqElmLHsLKmeX6lpUEPHqGtrzsGs",
+      "before": {
+        "morning": "The chorizo ring and the rest of the lardons out of the freezer and into the fridge.",
+        "night": "Justin's curry lunch boxed in the fridge. Chorizo and lardons in the fridge, ready for Leo to start at 10:15 and have the slow cooker on by 11:00."
+      }
+    }
   ],
   "2026-12-13": [
-    {"dish": "Seafood paella with alioli", "deck": "15ov05__Fz4I0uoVwdSD9aqynfFs1kVYIvUFqVXoE-Fk", "doc": "1KhcR_Nt1-8OkEihFczhCOTCDIfPlqbOLkGwwcYAmcB8", "before": {"morning": "A 300 ml pot of double cream bought near home, for the Yule log.", "night": "Spare beans in 3 boxes in the freezer. Prawns and squid tubes out of the freezer and into the fridge, in a covered bowl."}},
-    {"dish": "Yule log", "deck": "1_w4NSbRP45fi4Mwg-8fp5uE779k4AXYPQVYY159yJ5E", "doc": "1axxyBUBuh2K_hCdWT51oVS8rzWtLX5XcOdCY748oozg"}
+    {
+      "dish": "Seafood paella with alioli",
+      "deck": "15ov05__Fz4I0uoVwdSD9aqynfFs1kVYIvUFqVXoE-Fk",
+      "doc": "1KhcR_Nt1-8OkEihFczhCOTCDIfPlqbOLkGwwcYAmcB8",
+      "before": {
+        "morning": "A 300 ml pot of double cream bought near home, for the Yule log.",
+        "night": "Spare beans in 3 boxes in the freezer. Prawns and squid tubes out of the freezer and into the fridge, in a covered bowl."
+      }
+    },
+    {
+      "dish": "Yule log",
+      "deck": "1_w4NSbRP45fi4Mwg-8fp5uE779k4AXYPQVYY159yJ5E",
+      "doc": "1axxyBUBuh2K_hCdWT51oVS8rzWtLX5XcOdCY748oozg"
+    }
+  ],
+  "2026-12-14": [
+    {
+      "dish": "Slow-cooker ribollita",
+      "deck": "10LNFQTeknLl7VsQorl0tCuzffcTKh0vmoScnxYiD3kw",
+      "doc": "1Vf5FzA6L-Xp8dymSu1lVzlJKYexPh0bkPOhMTqCcEwI",
+      "before": {
+        "night": "The Shazans chicken, the salmon, and both packs of prawns in the freezer (the puff pastry too, if its date is before the 20th). 3 eggs boiled, cooled, and in the fridge for Monday's sandwiches. Justin loads the slow cooker by 09:30."
+      }
+    }
+  ],
+  "2026-12-16": [
+    {
+      "dish": "Soft polenta with ragù and gremolata",
+      "deck": "1RpBf1RWFh3VZpFrtX9S52RTZXofJMELh_ocxOLgABa4",
+      "doc": "1KgWBNmhxWej-j76mn9jKBJRnQASD1Ys4q8ZpKOl6fYo",
+      "before": {
+        "morning": "About 300 g of ragù out of the freezer and into the fridge.",
+        "night": "The whole Shazans chicken pack out of the freezer and into the fridge, for Justin's wraps chicken on Wednesday and Thursday's curry."
+      }
+    }
+  ],
+  "2026-12-17": [
+    {
+      "dish": "Slow-cooker spicy chicken curry",
+      "deck": "1bqzILDcsbTsBPrNvH8JqB6pmvbYYpJHI7fUisNvj0zs",
+      "doc": "1ot7y3wHYJcjtEnOQ0tIb8cxAMt1OJpqhW0SzIfKkVmw",
+      "before": {
+        "morning": "Justin: 150 g of the chicken air-fried for Thursday's wraps, cooled, sliced, and in the fridge, on a clean board and in a clean drawer.",
+        "night": "A tin of gulab jamun in the cupboard, checked for no gelatine. The other 450 g of chicken in the fridge, for Justin to load the slow cooker by 09:30."
+      }
+    }
+  ],
+  "2026-12-18": [
+    {
+      "dish": "Prawn giouvetsi",
+      "deck": "1NW9nYZUG_DMsPgCmiROfw6tVUJxxRNuuOW7jMdxNxBc",
+      "doc": "1OtmtlHd5YkVkLHT3Uk1B8GmuSwC5Hp1toiWxPYZsK3w",
+      "before": {
+        "night": "Friday's curry lunches boxed in the fridge. Both packs of prawns out of the freezer and into the fridge."
+      }
+    }
+  ],
+  "2026-12-19": [
+    {
+      "dish": "Slow-cooker dal makhani",
+      "deck": "1fE3GiFslHAWYUQR5JcJTkmaRbKFYL7fAhk2SFdW5dwo",
+      "doc": "1PejYqhfcVJa-8MR0kBpPG6knLTSXcgdwm1hzU90548U",
+      "before": {
+        "night": "Justin's giouvetsi lunch boxed in the fridge. 200 g of urad dal rinsed and soaking in plenty of cold water, ready for Leo to start at 10:15."
+      }
+    }
+  ],
+  "2026-12-20": [
+    {
+      "dish": "Salmon en croûte",
+      "deck": "1rg0hJeMvAIxMGQgGVaGnoY_S2fRNujK4XqycQ_zuSe8",
+      "doc": "1qgIdDUlzlKZ0r6eBP_AAJ627CDJCJ0eNufv6Y268Nus",
+      "before": {
+        "morning": "150 ml single cream and a small pack of fresh dill bought from the shops near home.",
+        "night": "The salmon out of the freezer and into the fridge, covered, on the bottom shelf. The spare dal frozen in 3 boxes."
+      }
+    },
+    {
+      "dish": "Apple and pecan crumble with custard",
+      "deck": "1iNGgQLH9hB7XhXRmHjHxK0xof8jys_4oWzNU6OfoXRQ",
+      "doc": "1fWMeO8iCpskeSzUjr3GdsfhprpBLsgVv5qm77K-jQvY"
+    }
   ]
 }

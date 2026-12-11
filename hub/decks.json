@@ -1,7 +1,19 @@
 {
- "10VIb61cwwu3afiwMAS0ZOPJGwSCHaqsvUgQIevVO_aE": {
-  "title": "Cod, chorizo, and butter bean stew",
-  "slides": 19
+ "10LNFQTeknLl7VsQorl0tCuzffcTKh0vmoScnxYiD3kw": {
+  "title": "Slow-cooker ribollita",
+  "slides": 17,
+  "timers": {
+   "11": {
+    "name": "ribollita",
+    "seconds": 720,
+    "chip": "12 min"
+   },
+   "12": {
+    "name": "apples",
+    "seconds": 900,
+    "chip": "15 min"
+   }
+  }
  },
  "15ov05__Fz4I0uoVwdSD9aqynfFs1kVYIvUFqVXoE-Fk": {
   "title": "Seafood paella with alioli",
@@ -57,13 +69,26 @@
   "title": "Pigs in blankets with whisked mash and onion gravy",
   "slides": 18
  },
- "1HLc1100ga19DnZ7deXYhDxZumqSULoCWId7a_bB-iwI": {
-  "title": "Slow-cooker char siu pork",
-  "slides": 23
- },
- "1QBt5aPzdcm_PGkTFlnO0GwR2AzBUacqdFSlwAqT_YAc": {
-  "title": "Air-fryer prawn tacos with lime slaw and avocado crema",
-  "slides": 17
+ "1NW9nYZUG_DMsPgCmiROfw6tVUJxxRNuuOW7jMdxNxBc": {
+  "title": "Prawn giouvetsi",
+  "slides": 15,
+  "timers": {
+   "8": {
+    "name": "orzo",
+    "seconds": 1200,
+    "chip": "20 min"
+   },
+   "10": {
+    "name": "prawns",
+    "seconds": 480,
+    "chip": "8 min"
+   },
+   "11": {
+    "name": "pecans",
+    "seconds": 240,
+    "chip": "4 min"
+   }
+  }
  },
  "1RJkQNEPHRd5ASCC08JE-eGc8zzFPVBIXY3Dxrojuo90": {
   "title": "Sri Lankan chicken curry with rice and green beans",
@@ -103,6 +128,27 @@
     "name": "beans",
     "seconds": 240,
     "chip": "4 min"
+   }
+  }
+ },
+ "1RpBf1RWFh3VZpFrtX9S52RTZXofJMELh_ocxOLgABa4": {
+  "title": "Soft polenta with ragù and gremolata",
+  "slides": 12,
+  "timers": {
+   "7": {
+    "name": "tenderstem",
+    "seconds": 480,
+    "chip": "8 min"
+   },
+   "8": {
+    "name": "ragù",
+    "seconds": 480,
+    "chip": "8–10 min"
+   },
+   "9": {
+    "name": "polenta",
+    "seconds": 180,
+    "chip": "3 min"
    }
   }
  },
@@ -189,6 +235,48 @@
    }
   }
  },
+ "1bqzILDcsbTsBPrNvH8JqB6pmvbYYpJHI7fUisNvj0zs": {
+  "title": "Slow-cooker spicy chicken curry",
+  "slides": 21,
+  "timers": {
+   "15": {
+    "name": "rice",
+    "seconds": 720,
+    "chip": "12 min"
+   },
+   "17": {
+    "name": "naan",
+    "seconds": 180,
+    "chip": "3 min"
+   }
+  }
+ },
+ "1fE3GiFslHAWYUQR5JcJTkmaRbKFYL7fAhk2SFdW5dwo": {
+  "title": "Slow-cooker dal makhani",
+  "slides": 23,
+  "timers": {
+   "5": {
+    "name": "dal",
+    "seconds": 600,
+    "chip": "10 min"
+   },
+   "7": {
+    "name": "onions",
+    "seconds": 600,
+    "chip": "10 min"
+   },
+   "8": {
+    "name": "masala",
+    "seconds": 180,
+    "chip": "3 min"
+   },
+   "15": {
+    "name": "rice",
+    "seconds": 1500,
+    "chip": "25 min"
+   }
+  }
+ },
  "1fK8o4La8XHE6zl0et03QLCDSvZN3pGwXAD-nn8AdepI": {
   "title": "Cod and chorizo stew from the freezer, with toasted pittas",
   "slides": 10,
@@ -200,20 +288,36 @@
    }
   }
  },
- "1iXatqD177uejK5lN6im921lmiqffWMvDG_C3ySyuiI0": {
-  "title": "Coq au vin with whisked mash and buttered green beans",
-  "slides": 25
+ "1iNGgQLH9hB7XhXRmHjHxK0xof8jys_4oWzNU6OfoXRQ": {
+  "title": "Apple and pecan crumble with custard",
+  "slides": 9,
+  "timers": {
+   "7": {
+    "name": "crumble",
+    "seconds": 1800,
+    "chip": "30 min"
+   }
+  }
  },
- "1p4WaYghrJdW8k5fiFFVfzpBB24w5XBo0ZnSzy64PeHY": {
-  "title": "Pear and almond tart",
-  "slides": 14
- },
- "1qdMxmL_e--tyl-qxtVstucbAaijI7l2eJeZeJTRYgOI": {
-  "title": "Fish katsu sandos for lunch",
-  "slides": 12
- },
- "1r3_rNxqLG3NRrMRLeRAQ5g95bF7dTy2_s-DLuqZZZGU": {
-  "title": "Slow-cooker beef nihari",
-  "slides": 18
+ "1rg0hJeMvAIxMGQgGVaGnoY_S2fRNujK4XqycQ_zuSe8": {
+  "title": "Salmon en croûte",
+  "slides": 15,
+  "timers": {
+   "11": {
+    "name": "potatoes",
+    "seconds": 2400,
+    "chip": "40 min"
+   },
+   "12": {
+    "name": "salmon",
+    "seconds": 1500,
+    "chip": "25 min"
+   },
+   "13": {
+    "name": "beans",
+    "seconds": 240,
+    "chip": "4 min"
+   }
+  }
  }
 }
