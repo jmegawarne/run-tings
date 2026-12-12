@@ -15,6 +15,78 @@
    }
   }
  },
+ "15ov05__Fz4I0uoVwdSD9aqynfFs1kVYIvUFqVXoE-Fk": {
+  "title": "Seafood paella with alioli",
+  "slides": 21,
+  "timers": {
+   "6": {
+    "name": "carrots",
+    "seconds": 360,
+    "chip": "6–8 min"
+   },
+   "11": {
+    "name": "step 6",
+    "seconds": 180,
+    "chip": "3 min"
+   },
+   "12": {
+    "name": "onion",
+    "seconds": 300,
+    "chip": "11 min"
+   },
+   "13": {
+    "name": "step 8",
+    "seconds": 60,
+    "chip": "1 min"
+   },
+   "15": {
+    "name": "paella",
+    "seconds": 600,
+    "chip": "18 min"
+   },
+   "17": {
+    "name": "seafood",
+    "seconds": 300,
+    "chip": "5 min"
+   },
+   "18": {
+    "name": "step 13",
+    "seconds": 60,
+    "chip": "1–2 min"
+   },
+   "19": {
+    "name": "rest",
+    "seconds": 300,
+    "chip": "5 min"
+   }
+  }
+ },
+ "17_Lo_lZjdxqKiLc6UssaLfc_LtItzrorjzPBLCDR66k": {
+  "title": "New England clam chowder",
+  "slides": 16,
+  "timers": {
+   "8": {
+    "name": "bacon",
+    "seconds": 360,
+    "chip": "6 min"
+   },
+   "9": {
+    "name": "onion",
+    "seconds": 360,
+    "chip": "6 min"
+   },
+   "10": {
+    "name": "chowder",
+    "seconds": 720,
+    "chip": "12–15 min"
+   },
+   "11": {
+    "name": "step 6",
+    "seconds": 120,
+    "chip": "2 min"
+   }
+  }
+ },
  "18TKCR7_6GV_H4I1-7atk_OcTpPxX7nDfcCH5Rs6AoeU": {
   "title": "Slow-cooker split pea and ham soup",
   "slides": 19,
@@ -44,6 +116,42 @@
     "name": "tagliatelle",
     "seconds": 480,
     "chip": "8 min"
+   }
+  }
+ },
+ "1BRGNmbszWOtb7O5DLABWtnjMoQDv_VZXA0Ueb3TjqbY": {
+  "title": "Pigs in blankets with whisked mash and onion gravy",
+  "slides": 18,
+  "timers": {
+   "7": {
+    "name": "potatoes",
+    "seconds": 1080,
+    "chip": "18–20 min"
+   },
+   "8": {
+    "name": "onions",
+    "seconds": 720,
+    "chip": "12–15 min"
+   },
+   "10": {
+    "name": "air fryer",
+    "seconds": 1080,
+    "chip": "18 min"
+   },
+   "11": {
+    "name": "gravy",
+    "seconds": 300,
+    "chip": "5 min"
+   },
+   "13": {
+    "name": "step 8",
+    "seconds": 180,
+    "chip": "3 min"
+   },
+   "18": {
+    "name": "tart",
+    "seconds": 300,
+    "chip": "5 min"
    }
   }
  },
@@ -79,6 +187,47 @@
    },
    "11": {
     "name": "pecans",
+    "seconds": 240,
+    "chip": "4 min"
+   }
+  }
+ },
+ "1RJkQNEPHRd5ASCC08JE-eGc8zzFPVBIXY3Dxrojuo90": {
+  "title": "Sri Lankan chicken curry with rice and green beans",
+  "slides": 19,
+  "timers": {
+   "8": {
+    "name": "rice",
+    "seconds": 720,
+    "chip": "12 min"
+   },
+   "9": {
+    "name": "step 4",
+    "seconds": 30,
+    "chip": "30 sec"
+   },
+   "10": {
+    "name": "onion",
+    "seconds": 360,
+    "chip": "6 min"
+   },
+   "11": {
+    "name": "step 6",
+    "seconds": 60,
+    "chip": "1 min"
+   },
+   "12": {
+    "name": "step 7",
+    "seconds": 120,
+    "chip": "2 min"
+   },
+   "13": {
+    "name": "curry",
+    "seconds": 600,
+    "chip": "10 min"
+   },
+   "14": {
+    "name": "beans",
     "seconds": 240,
     "chip": "4 min"
    }
@@ -126,6 +275,89 @@
    }
   }
  },
+ "1VIUnBqO7LJFNV861F9TRJcriLNglu8hUzV-YvoqKa2k": {
+  "title": "Tagliatelle al ragù with a tomato and cucumber salad",
+  "slides": 16,
+  "timers": {
+   "8": {
+    "name": "ragù",
+    "seconds": 480,
+    "chip": "8–10 min"
+   },
+   "9": {
+    "name": "pasta",
+    "seconds": 360,
+    "chip": "6–8 min"
+   },
+   "10": {
+    "name": "pastéis",
+    "seconds": 1200,
+    "chip": "20 min"
+   },
+   "13": {
+    "name": "step 9",
+    "seconds": 60,
+    "chip": "1 min"
+   }
+  }
+ },
+ "1ZMCEsnQgO5DP0QBibZxEPj6Mcc92W7BuJ2bQ3PNzaWw": {
+  "title": "Slow-cooker frijoles charros",
+  "slides": 20,
+  "timers": {
+   "9": {
+    "name": "chorizo",
+    "seconds": 480,
+    "chip": "8–10 min"
+   },
+   "10": {
+    "name": "onion",
+    "seconds": 300,
+    "chip": "5 min"
+   },
+   "12": {
+    "name": "slow cooker",
+    "seconds": 21600,
+    "chip": "6 hours"
+   },
+   "14": {
+    "name": "rice",
+    "seconds": 720,
+    "chip": "12 min"
+   },
+   "19": {
+    "name": "step 14",
+    "seconds": 120,
+    "chip": "2–3 min"
+   }
+  }
+ },
+ "1_w4NSbRP45fi4Mwg-8fp5uE779k4AXYPQVYY159yJ5E": {
+  "title": "Yule log",
+  "slides": 15,
+  "timers": {
+   "6": {
+    "name": "whisking",
+    "seconds": 300,
+    "chip": "5–6 min"
+   },
+   "8": {
+    "name": "sponge",
+    "seconds": 480,
+    "chip": "8–9 min"
+   },
+   "9": {
+    "name": "cooling",
+    "seconds": 2700,
+    "chip": "45 min"
+   },
+   "10": {
+    "name": "ganache",
+    "seconds": 2700,
+    "chip": "45 min"
+   }
+  }
+ },
  "1bqzILDcsbTsBPrNvH8JqB6pmvbYYpJHI7fUisNvj0zs": {
   "title": "Slow-cooker spicy chicken curry",
   "slides": 21,
@@ -165,6 +397,17 @@
     "name": "rice",
     "seconds": 1500,
     "chip": "25 min"
+   }
+  }
+ },
+ "1fK8o4La8XHE6zl0et03QLCDSvZN3pGwXAD-nn8AdepI": {
+  "title": "Cod and chorizo stew from the freezer, with toasted pittas",
+  "slides": 10,
+  "timers": {
+   "5": {
+    "name": "stew",
+    "seconds": 480,
+    "chip": "8–10 min"
    }
   }
  },
