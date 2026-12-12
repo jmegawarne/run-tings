@@ -19,6 +19,8 @@
 //
 // GET  ?date=YYYY-MM-DD&who=Leo
 //      -> { ok: true, rows: [{ meal, dish, score }] }, score being that person's own, or 0.
+// GET  ?past=1&who=Leo, for the page's Past meals
+//      -> { ok: true, rows: [{ date, meal, dish, score }] }, every meal from the last DAYS_BACK days before today.
 // POST { date, who, scores: [{ dish, score, note }] }, sent as plain text
 //      -> { ok: true, saved: n }, or { ok: false, error: "..." }.
 //
@@ -34,7 +36,7 @@
 
 const TAB = "Ratings";
 const COLUMN = { Dad: "Justin", Aurora: "Aurora", Leo: "Leo" }; // Name on the page to column heading.
-const DAYS_BACK = 2; // How many days back a score can still go in or change.
+const DAYS_BACK = 14; // How many days back a score can still go in or change: the page's Past meals goes this far.
 const NOTE_MAX = 140;
 const MOST_DISHES = 6;
 
@@ -52,6 +54,7 @@ function doGet(e) {
     if (p.tidy) return tidyGet_(p.who);
     const t = table_();
     const col = personCol_(t, p.who);
+    if (p.past) return { rows: pastRows_(t, col) };
     checkDate_(t, p.date);
     return {
       rows: t.rows.filter((r) => r.date === p.date).map((r) => ({
@@ -100,7 +103,7 @@ function doPost(e) {
         }
         if (did) saved++;
       });
-      if (!saved) throw new Error("Nothing matched today's meals in the sheet.");
+      if (!saved) throw new Error("Nothing matched that day's meals in the sheet.");
       return { saved: saved };
     } finally {
       lock.releaseLock();
@@ -143,6 +146,23 @@ function checkDate_(t, date) {
   const today = Utilities.formatDate(new Date(), t.tz, "yyyy-MM-dd");
   const back = (Date.parse(today) - Date.parse(date)) / 864e5;
   if (!(back >= 0 && back <= DAYS_BACK)) throw new Error("Scores for that day are closed.");
+}
+
+// Every meal from the last DAYS_BACK days before today, newest first, with that person's own score, or 0.
+function pastRows_(t, col) {
+  const today = Utilities.formatDate(new Date(), t.tz, "yyyy-MM-dd");
+  return t.rows
+    .filter((r) => {
+      const back = (Date.parse(today) - Date.parse(r.date)) / 864e5;
+      return r.date && back >= 1 && back <= DAYS_BACK && String(r.values[t.col.Dish] || "").trim();
+    })
+    .map((r) => ({
+      date: r.date,
+      meal: String(r.values[t.col.Meal] || ""),
+      dish: String(r.values[t.col.Dish] || ""),
+      score: Number(r.values[col]) || 0
+    }))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
 /* ---------- Tidies ---------- */

@@ -13,13 +13,14 @@
 # A first visit, before any name is picked, is shot as "nobody": the header and This week.
 # Each person's screens get their own screenshots: the header, the points bar, the bar along
 # the bottom, This week, the tab row as Tasks opens it, each moment with its tab opened first,
-# Skills, Safety, the scoreboard pop-up, and the end-of-day screen from Close the day. They're
+# Past meals, Safety (a fold on This week), the scoreboard pop-up, and the end-of-day screen from Close the day. They're
 # named date-scheme-person-part.png, in a folder outside the repo (printed at the end), so they
 # never get committed. Each line of output names the moment Tasks opened on for that person.
 # It doesn't tick boxes unless asked: with --tick, it ticks every step of the first card Tasks opens
 # on, before the shots, so a card done, progress, and points show too.
 # The ratings web app that Score the meal talks to, when RATINGS_URL is set, is stubbed: it answers with the
 # day's dishes from recipes.json, nobody's scores yet, and a yes to every send, so a run never touches the sheet.
+# Past meals (?past=1) gets made-up meals from the last few days, one of them already scored.
 # Animations are settled before each shot. Exits non-zero if the page throws, scrolls sideways,
 # shows more than This week before a name is picked, or a link to a moment (#g-any) doesn't open it.
 
@@ -39,6 +40,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PEOPLE = ["aurora", "leo", "dad"]
 SCHEMES = ["light", "dark"]
+PAST_FROM = datetime.date.today().isoformat()  # The date being shot, for the made-up past meals.
 WIDTH, HEIGHT = 390, 844  # a typical phone, in CSS pixels
 # The points bar sticks to the top and the views bar to the bottom, so for every other shot they're
 # moved out of the way, or they'd land on it. Pop-ups are laid out at the top of the page at full
@@ -63,8 +65,17 @@ def listed(value, allowed, what, parser):
 
 # Stands in for the ratings web app (apps-script/ratings.gs) on script.google.com.
 def stub_ratings(route, request):
+    query = urllib.parse.parse_qs(urllib.parse.urlparse(request.url).query)
     if request.method == "POST":
         body = {"ok": True, "saved": 1}
+    elif query.get("past"):
+        # The page's today, give or take the 02:00 turnover, is the date the clock is fixed at.
+        base = datetime.date.fromisoformat(PAST_FROM)
+        rows = []
+        for back, meal, dish, score in [(1, "Dinner", "Made-up curry", 0), (1, "Dessert", "Made-up crumble", 0),
+                                        (2, "Dinner", "Made-up pasta bake", 4), (4, "Sunday lunch", "Made-up roast", 0)]:
+            rows.append({"date": (base - datetime.timedelta(days=back)).isoformat(), "meal": meal, "dish": dish, "score": score})
+        body = {"ok": True, "rows": rows}
     else:
         date = (urllib.parse.parse_qs(urllib.parse.urlparse(request.url).query).get("date") or [""])[0]
         try:
@@ -77,6 +88,7 @@ def stub_ratings(route, request):
 
 
 def main():
+    global PAST_FROM
     parser = argparse.ArgumentParser(description="Render the Routines page at phone width.")
     parser.add_argument("dates", nargs="*", help="dates as YYYY-MM-DD (default: today)")
     parser.add_argument("--who", default=",".join(PEOPLE), help="comma-separated (default: all)")
@@ -106,6 +118,7 @@ def main():
             for d in dates:
                 # Midday UTC is the same calendar day in London, whatever the clocks are doing.
                 moment = datetime.datetime.fromisoformat(d + "T12:00:00+00:00")
+                PAST_FROM = d
                 for scheme in schemes:
                     context = browser.new_context(
                         viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=2,
@@ -123,7 +136,7 @@ def main():
                         if part.count() and part.is_visible():
                             part.screenshot(path=os.path.join(args.out, "%s-%s-nobody-%s.png" % (d, scheme, name)), animations="disabled", style=FLAT)
                             first.append(name)
-                    extra = page.evaluate("['#hud', '#views', '#to-tasks', '#v-tasks', '#v-skills'].filter((s) => { const e = document.querySelector(s); return e && !e.hidden; })")
+                    extra = page.evaluate("['#hud', '#views', '#to-tasks', '#v-tasks', '#v-meals'].filter((s) => { const e = document.querySelector(s); return e && !e.hidden; })")
                     problems = (["shows " + " ".join(extra) + " with no name"] if extra else []) + (["script error: " + "; ".join(errors)] if errors else [])
                     failed = failed or bool(problems)
                     print("%s  %-5s  %-8s  %-4s  %s" % (d, scheme, "nobody", ", ".join(problems) or "ok", " ".join(first)))
@@ -161,6 +174,7 @@ def main():
                         shoot("views", page.locator("#views"), "")
                         view("v-week")
                         shoot("week", page.locator("#v-week"))
+                        shoot("safety", page.locator("#safety"))
                         view("v-tasks")
                         opens = page.evaluate("(document.querySelector('#tabs [aria-selected=\"true\"]') || { id: '' }).id.replace('tab-g-', '')")
                         shoot("tabs", page.locator("#jump"))
@@ -172,9 +186,11 @@ def main():
                                 tab.click()
                                 page.wait_for_timeout(50)
                             shoot(sid.replace("g-", "", 1), s)
-                        view("v-skills")
-                        shoot("skills", page.locator("#skills"))
-                        shoot("safety", page.locator("#safety"))
+                        view("v-meals")
+                        page.wait_for_function("() => !/Getting/.test(document.getElementById('past-list').textContent)", timeout=5000)
+                        page.evaluate("document.querySelectorAll('#past-list details').forEach((el) => { el.open = true; })")
+                        page.wait_for_timeout(50)
+                        shoot("past", page.locator("#past"))
                         page.click("#hud")
                         shoot("score", page.locator("#score .sheet"), POPUP)
                         page.keyboard.press("Escape")

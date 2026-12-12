@@ -11,7 +11,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: one narrow column. Name picker and points bar on top, then this week, then a tab for each
-   moment in the day, holding the collapsible cards done at it, then the scoreboard, skills, and safety.
+   moment in the day, holding the collapsible cards done at it, then the scoreboard, past meals, and safety.
    Colour has jobs: cyan is progress and ticks, gold is points, magenta is levels and awards. */
 @font-face {
   font-family: "Lilita One";
@@ -221,7 +221,7 @@ ul.you b { margin-right: 4px; }
 }
 .cta:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--go); }
 
-/* Views: the bar along the bottom that switches between This week, Tasks, and Skills. */
+/* Views: the bar along the bottom that switches between This week, Tasks, and Past meals. */
 .views {
   position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
   display: flex; justify-content: center; gap: 6px;
@@ -325,6 +325,9 @@ input.bump { animation: bump 0.25s ease-out; }
 .rate .cta { margin-top: 4px; }
 .rate .cta:disabled { opacity: 0.6; cursor: progress; }
 .rate .send + .note { margin: 12px 0 0; }
+.rate h3:first-child { margin-top: 8px; }
+.rate details { margin: 20px 0 16px; }
+.rate details > summary { cursor: pointer; color: var(--go); font-weight: 600; width: max-content; }
 
 /* Tidying a mess: today's claims on the card, the claim pop-up's chips and photos, and Dad's list to approve.
    The chips are name buttons too, so each person's theme dresses them. */
@@ -378,11 +381,6 @@ th, td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: lef
 table.guide { font-size: 0.9375rem; margin: 4px 0 8px; }
 table.guide th { font-weight: 400; color: var(--muted); }
 table.guide td { font-weight: 600; }
-table.skills td:not(:first-child), table.skills thead th:not(:first-child) { text-align: center; width: 3.6rem; }
-table.skills thead th { font-size: 0.8125rem; color: var(--muted); }
-table.skills tr.grp th { padding-top: 18px; font: 800 1.05rem var(--display); font-synthesis: none; color: var(--fg); }
-table.skills input { width: 1.3rem; height: 1.3rem; border-radius: calc(7px * var(--rad)); }
-.leo { font-size: 0.75rem; font-weight: 700; color: var(--go); background: var(--go-soft); border-radius: var(--pill); padding: 0 7px; white-space: nowrap; }
 .safety li { margin-bottom: 6px; }
 
 /* Scoreboard: a pop-up from the points bar, with level, the day's tally, and awards. */
@@ -793,7 +791,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
 </button>
 
 <!-- ============ VIEWS ============
-     This week, Tasks, and Skills, one at a time, switched from the bar along the bottom.
+     This week, Tasks, and Past meals, one at a time, switched from the bar along the bottom.
      The page opens on This week. The scoreboard is a pop-up from the points bar. -->
 <div class="view" id="v-week">
 <!-- Tidy claims waiting for Dad: only with Dad picked, and only when there's something to decide or decided today. -->
@@ -813,6 +811,16 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
         <tbody id="plan-body"></tbody>
       </table>
     </div>
+  </details>
+  <details class="plan" id="safety">
+    <summary>Safety</summary>
+    <ol class="safety">
+      <li>Never mix bleach with anything except water. Mixed with limescale remover or other cleaners, it gives off a toxic gas.</li>
+      <li>Use the step stool, never a chair.</li>
+      <li>Unplug anything electrical before you clean it.</li>
+      <li>Candles are Dad's job: he lights them and puts them out.</li>
+      <li>Hob and oven off before you leave the kitchen.</li>
+    </ol>
   </details>
 </section>
 <button class="cta" id="to-tasks" type="button" hidden>Today's tasks<span aria-hidden="true"> ›</span></button>
@@ -1087,7 +1095,6 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
         <li>First Saturday: the weekly bathroom clean, alongside whoever has Bathrooms.</li>
         <li>Mould check: bedroom windows, bathroom seals, and behind bookcases on outside walls.</li>
         <li>Bills checked.</li>
-        <li>Skills progress checked against each person's pace.</li>
       </ol>
       <p class="dw"><b>Done when:</b> bathroom done, mould checked, and bills checked.</p>
     </div>
@@ -1757,86 +1764,20 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
   </div>
 </div>
 
-<!-- ============ SKILLS ============ -->
-<div class="view" id="v-skills" hidden>
-<section id="skills">
-  <h2>Skills</h2>
-  <p class="intro">What you need to run your own home. Each skill gets three ticks: shown, done with help, and done alone. Anyone who's done a skill alone can teach it.</p>
-  <p><b>Pace.</b> Aurora: all of them by your 18th birthday. Leo: the ones marked Leo, for now.</p>
-  <p id="skills-sum" class="note"></p>
-  <div class="tw">
-    <table class="skills" id="skills-table">
-      <thead><tr><th scope="col">Skill</th><th scope="col">Shown</th><th scope="col">With help</th><th scope="col">Alone</th></tr></thead>
-      <tbody>
-        <tr class="grp"><th colspan="4" scope="colgroup">Cleaning</th></tr>
-        <tr data-skill="1"><td>Close down a kitchen after a meal. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="2"><td>Clean a toilet properly, top to bottom. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="3"><td>Clean a shower and keep limescale off it. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="4"><td>Clean an oven.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="5"><td>Defrost a freezer.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="6"><td>Treat mould on a window frame or seal, safely.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="7"><td>Clear a blocked sink or shower drain. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-
-        <tr class="grp"><th colspan="4" scope="colgroup">Laundry</th></tr>
-        <tr data-skill="8"><td>Read a care label and pick the programme. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="9"><td>Do a full load, from sorting to putting away. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="10"><td>Get a stain out.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="11"><td>Iron a shirt.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="12"><td>Change a bed, including the duvet cover. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-
-        <tr class="grp"><th colspan="4" scope="colgroup">Food</th></tr>
-        <tr data-skill="13"><td>Plan a week of dinners.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="14"><td>Turn a meal plan into a shopping list.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="15"><td>Do a week's shop within a budget, comparing price per kg.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="16"><td>Cook rice, pasta, and potatoes properly. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="17"><td>Cook five dinners from scratch without a recipe.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="18"><td>Batch cook, freeze portions, and defrost them.</td><td></td><td></td><td></td></tr>
-
-        <tr class="grp"><th colspan="4" scope="colgroup">The house</th></tr>
-        <tr data-skill="19"><td>Turn the water off at the stopcock. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="20"><td>Reset a tripped switch at the fuse box. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="21"><td>Read the gas and electricity meters and submit the readings.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="22"><td>Set the heating: thermostat and timer.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="23"><td>Bleed a radiator and top up the boiler pressure.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="24"><td>Change a light bulb safely. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="25"><td>Unblock a toilet with a plunger. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="26"><td>Lock up the house at night.</td><td></td><td></td><td></td></tr>
-
-        <tr class="grp"><th colspan="4" scope="colgroup">Safety</th></tr>
-        <tr data-skill="27"><td>Smell gas: no switches and no flames. Open the windows, turn the gas off at the meter if you can, get out, and call 0800 111 999. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="28"><td>Power cut: check the trip switch first, then call 105. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="29"><td>Pan on fire: heat off if it's safe, never water. Get out, close the door, and call 999. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-        <tr data-skill="30"><td>Burn: cool it under cool running water for 20 minutes. <span class="leo">Leo</span></td><td></td><td></td><td></td></tr>
-
-        <tr class="grp"><th colspan="4" scope="colgroup">Money and admin</th></tr>
-        <tr data-skill="31"><td>Read an energy bill: what you used and what it cost.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="32"><td>Know the bills a home pays: rent or mortgage, council tax, energy, water, broadband, insurance, and TV licence.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="33"><td>Make a monthly budget and track it for a month.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="34"><td>Register with a GP and a dentist.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="35"><td>Sort something out by phone, like booking an appointment or chasing a delivery.</td><td></td><td></td><td></td></tr>
-        <tr data-skill="36"><td>Renting: check the deposit is protected, check the inventory, and take meter readings on moving-in day.</td><td></td><td></td><td></td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ============ SAFETY ============ -->
-<section id="safety" aria-labelledby="safety-h">
-  <h2 id="safety-h">Safety</h2>
-  <ol class="safety">
-    <li>Never mix bleach with anything except water. Mixed with limescale remover or other cleaners, it gives off a toxic gas.</li>
-    <li>Use the step stool, never a chair.</li>
-    <li>Unplug anything electrical before you clean it.</li>
-    <li>Candles are Dad's job: he lights them and puts them out.</li>
-    <li>Hob and oven off before you leave the kitchen.</li>
-  </ol>
+<!-- ============ PAST MEALS ============ -->
+<!-- Meals from the last two weeks, from the Ratings sheet, for scoring any you missed. See "Past meals" in the script. -->
+<div class="view" id="v-meals" hidden>
+<section id="past" aria-labelledby="past-h">
+  <h2 id="past-h">Past meals</h2>
+  <p class="intro">Missed scoring a meal? Score it here, up to two weeks after.</p>
+  <div class="rate" id="past-list"></div>
 </section>
 </div>
 
 <nav class="views" id="views" aria-label="Views" hidden>
   <button type="button" data-view="v-week">This week</button>
   <button type="button" data-view="v-tasks">Tasks</button>
-  <button type="button" data-view="v-skills">Skills</button>
+  <button type="button" data-view="v-meals">Past meals</button>
 </nav>
 
 <!-- When the cleaner starts. Kept here, off the page, until it happens: then apply it, and delete this note.
@@ -2418,46 +2359,6 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
   const renderLunch = () => {
     const link = lunchOn(today).link;
     document.getElementById("lunch-dish").innerHTML = link ? "Today: " + link + "." : "";
-  };
-
-  /* ---------- Skills ---------- */
-  const LEVELS = ["Shown", "With help", "Alone"];
-  const skillRows = Array.from(document.querySelectorAll("#skills-table tr[data-skill]"));
-  const skey = (tr, lvl) => "hsop|s:" + who + "|" + tr.getAttribute("data-skill") + "|" + lvl;
-
-  const skillSum = () => {
-    const el = document.getElementById("skills-sum");
-    if (!who) { el.textContent = "Pick your name at the top to tick off your skills."; return; }
-    const alone = skillRows.filter((tr) => get(skey(tr, 2)) === "1").length;
-    el.textContent = who + ": " + alone + " of " + skillRows.length + " done alone.";
-  };
-
-  skillRows.forEach((tr) => {
-    const tds = tr.querySelectorAll("td");
-    const name = tds[0].firstChild.textContent.trim();
-    LEVELS.forEach((lvl, i) => {
-      const box = document.createElement("input");
-      box.type = "checkbox";
-      box.id = "s-" + tr.getAttribute("data-skill") + "-" + i;
-      box.setAttribute("aria-label", lvl + ": " + name);
-      box.addEventListener("change", () => {
-        if (!who) return;
-        if (box.checked) set(skey(tr, i), "1"); else del(skey(tr, i));
-        skillSum();
-      });
-      tds[i + 1].appendChild(box);
-    });
-  });
-
-  const renderSkills = () => {
-    skillRows.forEach((tr) => {
-      LEVELS.forEach((lvl, i) => {
-        const box = document.getElementById("s-" + tr.getAttribute("data-skill") + "-" + i);
-        box.disabled = !who;
-        box.checked = !!who && get(skey(tr, i)) === "1";
-      });
-    });
-    skillSum();
   };
 
   /* ---------- Points, levels, and awards. Kept on this phone under the picked name, never sent anywhere. ---------- */
@@ -3154,7 +3055,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
   };
   window.addEventListener("hashchange", followLink);
 
-  /* ---------- Views: This week, Tasks, and Skills, one at a time ---------- */
+  /* ---------- Views: This week, Tasks, and Past meals, one at a time ---------- */
   const views = Array.from(document.querySelectorAll(".view"));
   const viewBar = document.getElementById("views");
   const toTasks = document.getElementById("to-tasks");
@@ -3239,7 +3140,6 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
     });
     Array.from(document.querySelectorAll("section.gate")).forEach((sec) => { sec.hidden = !sec.querySelector(".sop:not([hidden])"); });
     renderTabs();
-    renderSkills();
     showViews();
     enterGame();
     renderTidy();
@@ -3356,6 +3256,130 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
       del(RATE_WAIT);
       waiting.forEach((body) => ratePost(body).catch(() => rateHold(body)));
     }
+  }
+
+  /* ---------- Past meals: scoring one you missed ---------- */
+  // The Past meals view lists the meals of the last PAST_DAYS days from the Ratings sheet, with the picked person's
+  // own scores: the ones they haven't scored on top, and the ones they have folded away underneath, still changeable.
+  // Sending writes to the sheet the way Score the meal does, a day at a time, but for no points: those are for
+  // scoring on the night. ratings.gs answers ?past=1 with every row it will still take a score for (its DAYS_BACK).
+  // An older ratings.gs that doesn't know ?past is asked day by day instead, and turns down days past its own limit.
+  const PAST_DAYS = 14;
+  const pastBox = byId("past-list");
+  let pastRows = [];
+  let pastFor = "";
+  const dayLabel = (iso) => { const t = utc(iso); return DAYS[new Date(t).getUTCDay()] + " " + dm(t); };
+
+  const pastGet = (name) => fetch(RATINGS_URL + "?past=1&who=" + encodeURIComponent(name), { cache: "no-store" }).then((r) => r.json()).then((res) => {
+    if (res && res.ok && Array.isArray(res.rows)) return res.rows;
+    const days = [];
+    for (let i = 1; i <= PAST_DAYS; i++) days.push(ymd(today - i * DAY));
+    return Promise.all(days.map((d) => rateGet(d, name).then(
+      (r) => (r && r.ok && Array.isArray(r.rows) ? r.rows.map((x) => Object.assign({}, x, { date: d })) : []),
+      () => []
+    ))).then((lists) => lists.reduce((a, b) => a.concat(b), []));
+  });
+
+  const pastDish = (r) => {
+    const k = pastRows.indexOf(r);
+    let h = '<div class="dish" data-k="' + k + '"><p>' + (r.meal ? '<span class="tag">' + esc(r.meal) + "</span> " : "") + "<b>" + esc(r.dish) + "</b></p>";
+    h += '<select aria-label="' + esc("Score for " + r.dish + ", " + dayLabel(r.date)) + '"><option value="0">How was it?</option>';
+    for (let s = 5; s >= 1; s--) h += '<option value="' + s + '"' + (r.score === s ? " selected" : "") + ">" + esc(MEANS[s]) + "</option>";
+    h += '</select><input type="text" maxlength="140" enterkeyhint="done" hidden placeholder="What would make it better? (optional)" aria-label="' + esc("What would make " + r.dish + " better") + '"></div>';
+    return h;
+  };
+  const pastDays = (rows) => {
+    let h = "";
+    let last = "";
+    rows.forEach((r) => {
+      if (r.date !== last) { h += "<h3>" + esc(dayLabel(r.date)) + "</h3>"; last = r.date; }
+      h += pastDish(r);
+    });
+    return h;
+  };
+
+  const pastDraw = (msg, keepOpen) => {
+    const todo = pastRows.filter((r) => !r.score);
+    const done = pastRows.filter((r) => r.score);
+    let h = "";
+    if (!pastRows.length) h += '<p class="note">No meals to score from the last two weeks.</p>';
+    else if (!todo.length) h += '<p class="note">You\'ve scored every meal from the last two weeks. Nice one.</p>';
+    else h += pastDays(todo);
+    if (done.length) h += '<details id="past-done"' + (keepOpen ? " open" : "") + "><summary>Already scored (" + done.length + ")</summary>" + pastDays(done) + "</details>";
+    h += '<button type="button" class="cta send">Send my scores</button><p class="note" role="status">' + esc(msg || "") + "</p>";
+    pastBox.innerHTML = h;
+    pastBtn();
+  };
+  // The send button shows when there's something on screen to score.
+  const pastBtn = () => {
+    const btn = pastBox.querySelector(".send");
+    const fold = byId("past-done");
+    if (btn) btn.hidden = !pastRows.some((r) => !r.score) && !(fold && fold.open);
+  };
+
+  const pastLoad = () => {
+    if (!who || viewId !== "v-meals" || !pastBox) return;
+    const name = who;
+    pastFor = name;
+    pastRows = [];
+    if (!(RATINGS_URL && window.fetch)) { pastBox.innerHTML = '<p class="note">Scores aren\'t switched on.</p>'; return; }
+    pastBox.innerHTML = '<p class="note" role="status">Getting the last two weeks\' meals…</p>';
+    const from = ymd(today - PAST_DAYS * DAY);
+    const to = ymd(today);
+    pastGet(name).then((rows) => {
+      if (name !== who || pastFor !== name) return;
+      pastRows = rows
+        .filter((r) => r && r.dish && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")) && r.date >= from && r.date < to)
+        .map((r) => ({ date: r.date, meal: String(r.meal || ""), dish: String(r.dish), score: Math.max(0, Math.min(5, Math.round(+r.score) || 0)) }))
+        .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+      pastDraw();
+    }, () => {
+      if (name === who) pastBox.innerHTML = '<p class="note" role="status">Couldn\'t reach the scores sheet. Try again later.</p>';
+    });
+  };
+
+  const pastSend = () => {
+    const status = pastBox.querySelector(".send + .note");
+    const byDate = {};
+    Array.from(pastBox.querySelectorAll(".dish[data-k]")).forEach((el) => {
+      const r = pastRows[+el.getAttribute("data-k")];
+      const score = +el.querySelector("select").value || 0;
+      const note = el.querySelector("input").value.trim();
+      if (!r || (!note && (!score || score === r.score))) return;
+      (byDate[r.date] = byDate[r.date] || []).push({ r: r, dish: r.dish, score: score, note: note });
+    });
+    const dates = Object.keys(byDate);
+    if (!dates.length) { status.textContent = "Pick a score first."; return; }
+    const send = pastBox.querySelector(".send");
+    send.disabled = true;
+    status.textContent = "Sending…";
+    const name = who;
+    const keepOpen = !!(byId("past-done") && byId("past-done").open);
+    let held = false;
+    const problems = [];
+    Promise.all(dates.map((d) => {
+      const body = { date: d, who: name, scores: byDate[d].map((s) => ({ dish: s.dish, score: s.score, note: s.note })) };
+      const took = () => byDate[d].forEach((s) => { if (s.score) s.r.score = s.score; });
+      return ratePost(body).then((res) => {
+        if (res && res.ok) took();
+        else problems.push(dayLabel(d) + ": " + ((res && res.error) || "no answer from the sheet."));
+      }, () => { rateHold(body); took(); held = true; });
+    })).then(() => {
+      if (name !== who) return;
+      pastDraw(problems.length ? "Some didn't go in. " + problems.join(" ") + " Tell Dad."
+        : held ? "Saved on this phone. They'll go in next time the page can reach the sheet." : "Scores in. Thanks!", keepOpen);
+    });
+  };
+
+  if (pastBox) {
+    pastBox.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".send")) pastSend(); });
+    pastBox.addEventListener("change", (e) => {
+      const sel = e.target.closest && e.target.closest(".dish select");
+      if (sel && +sel.value) sel.parentNode.querySelector("input").hidden = false;
+    });
+    pastBox.addEventListener("toggle", pastBtn, true);
+    viewBar.addEventListener("click", pastLoad);
+    picker.addEventListener("click", pastLoad); // A new name: their own meals and scores.
   }
 
   /* ---------- Tidying a mess ---------- */
