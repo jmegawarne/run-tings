@@ -842,7 +842,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
      With a name picked, only today's cards show (see dueToday in the script).
      data-we moves a card to another gate at the weekend; data-when shows a card
      only on your laundry day, the evening before collection, collection day, the
-     evening before you cook, or a day with a cooked meal. A step with data-who="cook:next" shows to tomorrow's cooks. -->
+     evening before you cook, a day with a cooked meal, or the Christmas season (advent, decs-down). A step with data-who="cook:next" shows to tomorrow's cooks. -->
 <section class="gate" id="g-morning" aria-labelledby="g-morning-h">
   <h2 id="g-morning-h" data-weekday="Before you leave the house" data-weekend="When you get up">Morning</h2>
 
@@ -1691,6 +1691,36 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
     </div>
   </details>
 
+  <details class="sop" id="tree" data-who="aurora leo" data-period="y" data-when="advent" data-time="45 min">
+    <summary>Decorate the Christmas tree</summary>
+    <div class="body">
+      <p class="when">Together, once Dad's put the tree up. Open from Advent Sunday until it's done.</p>
+      <ol class="steps">
+        <li>Lights on the tree and working.</li>
+        <li>Baubles and decorations on.</li>
+        <li>Topper on.</li>
+        <li>Empty boxes back in storage.</li>
+        <li>Floor clear of hooks, tinsel, and packaging.</li>
+      </ol>
+      <p class="dw"><b>Done when:</b> the tree's lit and decorated, the boxes are away, and the floor's clear.</p>
+    </div>
+  </details>
+
+  <details class="sop" id="decs-down" data-who="aurora leo" data-period="y" data-when="decs-down" data-time="45 min">
+    <summary>Take down the decorations</summary>
+    <div class="body">
+      <p class="when">Together, from New Year's Day. Done by Twelfth Night, 6 January, so Dad can take the tree down.</p>
+      <ol class="steps">
+        <li>Decorations off the tree, wrapped, and boxed.</li>
+        <li>Lights off the tree, wound up, and boxed.</li>
+        <li>Every other decoration in the house down and boxed.</li>
+        <li>Boxes back in storage.</li>
+        <li>Floor round the tree clear of hooks and tinsel.</li>
+      </ol>
+      <p class="dw"><b>Done when:</b> the tree's bare, every decoration's boxed and away, and the floor's clear.</p>
+    </div>
+  </details>
+
   <details class="sop" id="dad-weekly" data-who="dad" data-period="w" data-sat data-time="3 hours">
     <summary>Dad</summary>
     <div class="body">
@@ -1857,6 +1887,10 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
   const BIN_DAY = 3;
   const GREY_DATE = "2026-10-21";
   const BIN_MOVES = { "2026-12-30": "2027-01-02" }; // Usual date to moved date (Christmas 2026).
+  // Christmas. Decorating the tree opens on Advent Sunday, the fourth Sunday before Christmas, and shows until it's
+  // done or it's Christmas Day. Taking the decorations down opens on the first date and should be done by the second,
+  // Twelfth Night; it shows until it's done, up to the end of January.
+  const DECS_DOWN = ["01-01", "01-06"];
   // Main meal by day, Sunday first. A meal with no label is labelled with its cooks, and anyone alongside them.
   const MEALS = [
     { cooks: ["Dad"], label: "Dad's Sunday lunch", short: "Dad's lunch" },
@@ -2043,6 +2077,21 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
   const carried = (card) => today > listSat(card) && listSat(card) >= utc(EPOCH) && !allTicked(card);
   const listDue = (card) => isSat && (today === listSat(card) || carried(card));
 
+  // Christmas jobs. The season runs July to June, so the January take-down belongs to the Christmas before it.
+  const season = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  const adventSun = (y) => { const c = Date.UTC(y, 11, 25); return c - ((new Date(c).getUTCDay() || 7) + 21) * DAY; };
+  const downFrom = utc(season + 1 + "-" + DECS_DOWN[0]);
+  const downBy = utc(season + 1 + "-" + DECS_DOWN[1]);
+  const xmasOpen = (card) => {
+    const on = card.getAttribute("data-when");
+    if (on === "advent") return today >= adventSun(season) && today <= Date.UTC(season, 11, 24);
+    if (on === "decs-down") return today >= downFrom && today < Date.UTC(season + 1, 1, 1);
+    return false;
+  };
+  // Open until it's done: a finished job still shows on the day it was finished, then goes.
+  const xmasDue = (card) => xmasOpen(card) && !(allTicked(card) && (loadGame(who).got[clearKey(card)] || [])[1] !== ymd(today));
+  const isXmas = (card) => /^(advent|decs-down)$/.test(card.getAttribute("data-when") || "");
+
   // kind is "weekday" (Monday to Friday) or "weekend" (weekend jobs, Saturday cleans, monthly and quarterly lists).
   const zonesOf = (name, w, kind) => {
     const rota = kind === "weekday" ? WEEKDAY_ROTA : ROTA;
@@ -2089,7 +2138,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
   const set = (k, v) => { mem[k] = v; if (ls) { try { ls.setItem(k, v); } catch (e) { /* memory only */ } } };
   const del = (k) => { delete mem[k]; if (ls) { try { ls.removeItem(k); } catch (e) { /* memory only */ } } };
 
-  const PERIOD = { d: "d" + ymd(today), w: "w" + ymd(monday), m: "m" + ymd(today).slice(0, 7), q: "q" + now.getFullYear() + "-" + quarter, o: "o" };
+  const PERIOD = { d: "d" + ymd(today), w: "w" + ymd(monday), m: "m" + ymd(today).slice(0, 7), q: "q" + now.getFullYear() + "-" + quarter, y: "y" + season, o: "o" };
   // Clear ticks from days, weeks, months, and quarters that have passed.
   if (ls) {
     try {
@@ -2098,7 +2147,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
         const k = ls.key(i);
         if (!k || k.indexOf("hsop|") !== 0) continue;
         const p = k.split("|")[1] || "";
-        if ("dwmq".indexOf(p.charAt(0)) > -1 && p !== PERIOD[p.charAt(0)]) stale.push(k);
+        if ("dwmqy".indexOf(p.charAt(0)) > -1 && p !== PERIOD[p.charAt(0)]) stale.push(k);
       }
       stale.forEach((k) => ls.removeItem(k));
     } catch (e) { /* ignore */ }
@@ -2229,6 +2278,10 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
       if (dow === 0) out.push("Tonight");
     } else if (id === "supplements") {
       if ((card.getAttribute("data-days") || "").split(" ").indexOf(String(dow)) > -1) out.push("Tonight");
+    } else if (id === "tree") {
+      if (xmasOpen(card)) out.push(today === Date.UTC(season, 11, 24) ? "Today" : "Advent");
+    } else if (id === "decs-down") {
+      if (xmasOpen(card)) out.push(today < downBy ? "By Twelfth Night" : today === downBy ? "Today" : "Still to finish");
     } else if (id === "tidy") {
       out.push("Per room");
     } else if (per === "w" && isSat && card.hasAttribute("data-sat")) {
@@ -2436,7 +2489,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
     const cut = ymd(today - KEEP_DAYS * DAY);
     Object.keys(g.got).forEach((k) => {
       const per = k.split("|")[1] || "";
-      if ("dwmq".indexOf(per.charAt(0)) > -1 && per !== PERIOD[per.charAt(0)]) delete g.got[k];
+      if ("dwmqy".indexOf(per.charAt(0)) > -1 && per !== PERIOD[per.charAt(0)]) delete g.got[k];
       else if (per === "t" && g.got[k][1] < cut) delete g.got[k];
     });
     Object.keys(g.days).forEach((d) => { if (d < cut) { g.old = Math.max(g.old, +g.days[d].pts || 0); delete g.days[d]; } });
@@ -2473,8 +2526,8 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
     return n;
   };
 
-  // The day's cards: everything showing with steps to tick, apart from bonus cards and week-long lists like Dad's.
-  const dayCards = () => cards.filter((c) => !c.hidden && stepBoxes(c).length > 0 && !isBonus(c) &&
+  // The day's cards: everything showing with steps to tick, apart from bonus cards, the Christmas jobs, and week-long lists like Dad's.
+  const dayCards = () => cards.filter((c) => !c.hidden && stepBoxes(c).length > 0 && !isBonus(c) && !isXmas(c) &&
     !(c.getAttribute("data-period") === "w" && !c.hasAttribute("data-days") && !c.hasAttribute("data-when")));
   const sweep = () => { const dc = dayCards(); return { all: dc.length, done: dc.filter(allTicked).length }; };
   // The share of the day's points on offer that you've won, so a light day and a heavy day both top out at 100.
@@ -3156,6 +3209,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
     if (on === "bins-day") return !!collectedOn(today);
     if (on === "cook-eve") return cooksOn(today + DAY).indexOf(who) > -1;
     if (on === "cooked") return MEALS[dow].cooks.length > 0;
+    if (isXmas(card)) return xmasDue(card);
     if (p === "m" || p === "q") return listDue(card);
     return true;
   };
