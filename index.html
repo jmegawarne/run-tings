@@ -3264,7 +3264,10 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
   // Sending writes to the sheet the way Score the meal does, a day at a time, but for no points: those are for
   // scoring on the night. ratings.gs answers ?past=1 with every row it will still take a score for (its DAYS_BACK).
   // An older ratings.gs that doesn't know ?past is asked day by day instead, and turns down days past its own limit.
+  // "We didn't make it" is for a dish that was never cooked: it sends PAST_NOT_MADE as the dish's note, which
+  // ratings.gs spots and answers with made: false, for everyone. A score from anyone later still counts.
   const PAST_DAYS = 14;
+  const PAST_NOT_MADE = "Not made"; // As NOT_MADE in ratings.gs.
   const pastBox = byId("past-list");
   let pastRows = [];
   let pastFor = "";
@@ -3285,6 +3288,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
     let h = '<div class="dish" data-k="' + k + '"><p>' + (r.meal ? '<span class="tag">' + esc(r.meal) + "</span> " : "") + "<b>" + esc(r.dish) + "</b></p>";
     h += '<select aria-label="' + esc("Score for " + r.dish + ", " + dayLabel(r.date)) + '"><option value="0">How was it?</option>';
     for (let s = 5; s >= 1; s--) h += '<option value="' + s + '"' + (r.score === s ? " selected" : "") + ">" + esc(MEANS[s]) + "</option>";
+    h += '<option value="x"' + (!r.score && r.notMade ? " selected" : "") + ">We didn't make it</option>";
     h += '</select><input type="text" maxlength="140" enterkeyhint="done" hidden placeholder="What would make it better? (optional)" aria-label="' + esc("What would make " + r.dish + " better") + '"></div>';
     return h;
   };
@@ -3299,13 +3303,13 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
   };
 
   const pastDraw = (msg, keepOpen) => {
-    const todo = pastRows.filter((r) => !r.score);
-    const done = pastRows.filter((r) => r.score);
+    const todo = pastRows.filter((r) => !r.score && !r.notMade);
+    const done = pastRows.filter((r) => r.score || r.notMade);
     let h = "";
     if (!pastRows.length) h += '<p class="note">No meals to score from the last two weeks.</p>';
-    else if (!todo.length) h += '<p class="note">You\'ve scored every meal from the last two weeks. Nice one.</p>';
+    else if (!todo.length) h += '<p class="note">Nothing left to score from the last two weeks. Nice one.</p>';
     else h += pastDays(todo);
-    if (done.length) h += '<details id="past-done"' + (keepOpen ? " open" : "") + "><summary>Already scored (" + done.length + ")</summary>" + pastDays(done) + "</details>";
+    if (done.length) h += '<details id="past-done"' + (keepOpen ? " open" : "") + "><summary>Done (" + done.length + ")</summary>" + pastDays(done) + "</details>";
     h += '<button type="button" class="cta send">Send my scores</button><p class="note" role="status">' + esc(msg || "") + "</p>";
     pastBox.innerHTML = h;
     pastBtn();
@@ -3314,7 +3318,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
   const pastBtn = () => {
     const btn = pastBox.querySelector(".send");
     const fold = byId("past-done");
-    if (btn) btn.hidden = !pastRows.some((r) => !r.score) && !(fold && fold.open);
+    if (btn) btn.hidden = !pastRows.some((r) => !r.score && !r.notMade) && !(fold && fold.open);
   };
 
   const pastLoad = () => {
@@ -3330,7 +3334,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
       if (name !== who || pastFor !== name) return;
       pastRows = rows
         .filter((r) => r && r.dish && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")) && r.date >= from && r.date < to)
-        .map((r) => ({ date: r.date, meal: String(r.meal || ""), dish: String(r.dish), score: Math.max(0, Math.min(5, Math.round(+r.score) || 0)) }))
+        .map((r) => ({ date: r.date, meal: String(r.meal || ""), dish: String(r.dish), score: Math.max(0, Math.min(5, Math.round(+r.score) || 0)), notMade: r.made === false }))
         .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
       pastDraw();
     }, () => {
@@ -3343,9 +3347,15 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
     const byDate = {};
     Array.from(pastBox.querySelectorAll(".dish[data-k]")).forEach((el) => {
       const r = pastRows[+el.getAttribute("data-k")];
-      const score = +el.querySelector("select").value || 0;
+      const pick = el.querySelector("select").value;
+      if (!r) return;
+      if (pick === "x") {
+        if (!r.score && !r.notMade) (byDate[r.date] = byDate[r.date] || []).push({ r: r, dish: r.dish, score: 0, note: PAST_NOT_MADE, notMade: true });
+        return;
+      }
+      const score = +pick || 0;
       const note = el.querySelector("input").value.trim();
-      if (!r || (!note && (!score || score === r.score))) return;
+      if (!note && (!score || score === r.score)) return;
       (byDate[r.date] = byDate[r.date] || []).push({ r: r, dish: r.dish, score: score, note: note });
     });
     const dates = Object.keys(byDate);
@@ -3359,7 +3369,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
     const problems = [];
     Promise.all(dates.map((d) => {
       const body = { date: d, who: name, scores: byDate[d].map((s) => ({ dish: s.dish, score: s.score, note: s.note })) };
-      const took = () => byDate[d].forEach((s) => { if (s.score) s.r.score = s.score; });
+      const took = () => byDate[d].forEach((s) => { if (s.score) s.r.score = s.score; if (s.notMade) s.r.notMade = true; });
       return ratePost(body).then((res) => {
         if (res && res.ok) took();
         else problems.push(dayLabel(d) + ": " + ((res && res.error) || "no answer from the sheet."));
@@ -3375,7 +3385,7 @@ ul.won li { background: var(--award-soft); border-radius: var(--pill); padding: 
     pastBox.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".send")) pastSend(); });
     pastBox.addEventListener("change", (e) => {
       const sel = e.target.closest && e.target.closest(".dish select");
-      if (sel && +sel.value) sel.parentNode.querySelector("input").hidden = false;
+      if (sel) sel.parentNode.querySelector("input").hidden = !+sel.value;
     });
     pastBox.addEventListener("toggle", pastBtn, true);
     viewBar.addEventListener("click", pastLoad);

@@ -20,7 +20,8 @@
 // GET  ?date=YYYY-MM-DD&who=Leo
 //      -> { ok: true, rows: [{ meal, dish, score }] }, score being that person's own, or 0.
 // GET  ?past=1&who=Leo, for the page's Past meals
-//      -> { ok: true, rows: [{ date, meal, dish, score }] }, every meal from the last DAYS_BACK days before today.
+//      -> { ok: true, rows: [{ date, meal, dish, score, made }] }, every meal from the last DAYS_BACK days before
+//      today. made is false once anyone has said we didn't make it: the page sends NOT_MADE as the dish's note.
 // POST { date, who, scores: [{ dish, score, note }] }, sent as plain text
 //      -> { ok: true, saved: n }, or { ok: false, error: "..." }.
 //
@@ -39,6 +40,7 @@ const COLUMN = { Dad: "Justin", Aurora: "Aurora", Leo: "Leo" }; // Name on the p
 const DAYS_BACK = 14; // How many days back a score can still go in or change: the page's Past meals goes this far.
 const NOTE_MAX = 140;
 const MOST_DISHES = 6;
+const NOT_MADE = "Not made"; // The note the page's Past meals sends for a dish we didn't make. Kept in the Note column.
 
 const TIDY_TAB = "Tidies"; // Made, with its headings, on the first claim.
 const TIDY_HEAD = ["Id", "Claimed", "Who", "Room", "With", "Photos by", "Points", "Decision", "Caller", "Decided"];
@@ -160,7 +162,8 @@ function pastRows_(t, col) {
       date: r.date,
       meal: String(r.values[t.col.Meal] || ""),
       dish: String(r.values[t.col.Dish] || ""),
-      score: Number(r.values[col]) || 0
+      score: Number(r.values[col]) || 0,
+      made: !notMade_(r.values[t.col.Note])
     }))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
@@ -278,6 +281,11 @@ function tidyDecide_(body) {
   put("Caller", caller);
   put("Decided", decision ? new Date() : "");
   return {};
+}
+
+// Whether a dish's Note says someone marked it not made: NOT_MADE, then the stamp the script adds.
+function notMade_(note) {
+  return String(note || "").split("; ").some((n) => n.toLowerCase().indexOf(NOT_MADE.toLowerCase() + " (") === 0);
 }
 
 // A note as plain words: one line, short, and never a formula.
