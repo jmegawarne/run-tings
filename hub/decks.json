@@ -351,10 +351,10 @@
     "seconds": 2700,
     "chip": "45 min"
    },
-   "10": {
-    "name": "ganache",
-    "seconds": 2700,
-    "chip": "45 min"
+   "11": {
+    "name": "buttercream",
+    "seconds": 180,
+    "chip": "3 min"
    }
   }
  },
