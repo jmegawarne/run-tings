@@ -513,7 +513,7 @@
  },
  "1tHbAKe80rNsrTKAK6sLFFB21D2om4-tQ6fvlCVytJBQ": {
   "title": "Honey-glazed gammon with roast potatoes and sprouts with pancetta",
-  "slides": 18,
+  "slides": 19,
   "timers": {
    "7": {
     "name": "gammon",
@@ -531,24 +531,24 @@
     "chip": "35 min"
    },
    "12": {
-    "name": "glaze",
+    "name": "gammon",
     "seconds": 1500,
     "chip": "25 min"
    },
    "13": {
-    "name": "crackling",
-    "seconds": 900,
-    "chip": "15 min"
-   },
-   "14": {
     "name": "sprouts",
     "seconds": 720,
     "chip": "12 min"
    },
-   "15": {
+   "14": {
     "name": "resting",
     "seconds": 600,
     "chip": "10 min"
+   },
+   "16": {
+    "name": "crackling",
+    "seconds": 300,
+    "chip": "5 min"
    }
   }
  }
