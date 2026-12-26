@@ -715,6 +715,9 @@ addEventListener('click', stayAwake, { once: true });
 // DashCast's namespace as pychromecast, and so CATT, uses it. The first DashCast's es.offd one is
 // gone: on 7 Nov 2026 the Hub listed only this one, and messages on the old one timed out.
 const DASHCAST = '84912283', DASHCAST_NS = 'urn:x-cast:com.madmod.dashcast';
+// The Hub's name in Google Home. A page can't choose the device or shorten Chrome's list, so the button
+// says which to pick, and a send to any other is stopped (Justin, 26 Dec 2026). Renamed it? Change this.
+const HUB = 'Kitchen display';
 const send = $('send');
 let wantSend = false, sending = false, sendTimer = 0;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -742,6 +745,13 @@ function hubLink() {
 function namespaces(session) {   // what the app on the Hub has said it listens on
   try { return (session.getSessionObj().namespaces || []).map((n) => n.name); } catch (e) { return []; }
 }
+function otherDevice(session) {   // the device's name if it isn't the Hub; '' if it is, or gives no name
+  let name = '';
+  try { name = (session.getCastDevice().friendlyName || '').trim(); } catch (e) { /* no name to check */ }
+  note('device: ' + (name || 'no name given'));
+  const plain = (t) => t.replace(/\s+/g, ' ').toLowerCase();
+  return plain(name) === plain(HUB) ? '' : name;
+}
 function hearBack(session) {   // .heard resolves once the page on the Hub says it's up
   let listener = null;
   const heard = new Promise((resolve) => {
@@ -760,6 +770,12 @@ async function deliver() {
   const ctx = cast.framework.CastContext.getInstance();
   if (!wantSend || sending || !ctx.getCurrentSession()) return;
   wantSend = false;
+  const other = otherDevice(ctx.getCurrentSession());
+  if (other) {
+    ctx.endCurrentSession(true);   // true closes DashCast there too, rather than leaving it up
+    showSend('That was ' + other + ', so it’s been stopped. Tap to try again', 12000);
+    return;
+  }
   sending = true;
   showSend('Waiting for the Hub…');
   let back = null;
@@ -796,6 +812,7 @@ send.onclick = async () => {
   wantSend = true;
   showSend('Sending…');
   if (!ctx.getCurrentSession()) {
+    showSend('Pick ' + HUB + '…');
     // Chrome's own list of cast devices. It rejects with an error code, or 'cancel' if closed.
     const err = await ctx.requestSession().then((v) => v || null, (e) => e || 'error');
     note('picked a device: ' + (err || 'yes'));
